@@ -7,29 +7,50 @@ import ContactFormpage from "./ContactFormpage";
 import FloatingWhatsApp from "./FloatingWhatsApp";
 import FloatingCall from "./FloatingContact";
 import Servicepage from "./Servicepage";
+import PrivacyPolicy from "./PrivacyPolicy";
+import Footer from "./Footer";
 
 const App = () => {
   return (
-    <div>
-      <Routes>
-        {/* Home Page */}
-        <Route path="/" element={<Homepage />} />
+    <div className="min-h-screen flex flex-col">
 
-        {/* About Us Page */}
-        <Route path="/about" element={<AboutUsPage />} />
+      {/* Website Pages */}
+      <main className="flex-grow">
+        <Routes>
 
-        {/* Services Page */}
-        <Route path="/services" element={<Servicepage />} />
+          {/* Home Page */}
+          <Route path="/" element={<Homepage />} />
 
-        {/* Contact Page */}
-        <Route path="/contact" element={<ContactFormpage />} />
-      </Routes>
+          {/* About Us Page */}
+          <Route path="/about" element={<AboutUsPage />} />
+
+          {/* Services Page */}
+          <Route path="/services" element={<Servicepage />} />
+
+          {/* Contact Page */}
+          <Route path="/contact" element={<ContactFormpage />} />
+
+          {/* Privacy Policy Page */}
+          <Route
+            path="/PrivacyPolicy"
+            element={<PrivacyPolicy />}
+          />
+
+          {/* 404 Page - Redirect to Home */}
+          <Route path="*" element={<Homepage />} />
+
+        </Routes>
+      </main>
+
+      {/* Website Footer */}
+      <Footer />
 
       {/* Floating WhatsApp Button */}
       <FloatingWhatsApp />
 
       {/* Floating Call Button */}
       <FloatingCall />
+
     </div>
   );
 };

@@ -1,3 +1,5 @@
+import PrivacyPolicy from './PrivacyPolicy'
+
 
 import {
   FaPhoneAlt,
@@ -188,17 +190,30 @@ const Footer = () => {
 
         </div>
 
-        {/* Bottom Copyright */}
+        {/* Bottom Copyright & Privacy Policy */}
         <div className="mt-12 border-t border-white/15 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
 
           <p className="text-sm text-gray-400 text-center">
-            © {new Date().getFullYear()} CSC & Associates. 
-            All Rights Reserved. 
+            © {new Date().getFullYear()} CSC & Associates.
+            All Rights Reserved.
           </p>
 
-          <p className="text-sm text-gray-400 text-center">
-            Chartered Accountants | Professional Excellence Since 1978
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-sm text-gray-400">
+
+            <a
+              href="/PrivacyPolicy"
+              className="hover:text-[#28B6B4] transition"
+            >
+              Privacy Policy
+            </a>
+
+            <span className="hidden sm:block text-white/20">|</span>
+
+            <p className="text-center">
+              Chartered Accountants | Professional Excellence Since 1978
+            </p>
+
+          </div>
 
         </div>
 
