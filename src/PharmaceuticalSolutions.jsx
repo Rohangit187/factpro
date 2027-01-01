@@ -1,140 +1,238 @@
 
 import React from "react";
 import {
-  FaFileInvoiceDollar,
-  FaBalanceScale,
-  FaShieldAlt,
-  FaGlobe,
-  FaClipboardCheck,
-  FaChartLine,
   FaBuilding,
-  FaCalculator,
+  FaBookOpen,
+  FaChartLine,
+  FaGlobe,
+  FaFileInvoiceDollar,
   FaUsers,
-  FaFileAlt,
-  FaSearch,
-  FaHandshake,
   FaArrowRight,
+  FaCheck,
+  FaHandshake,
+  FaLightbulb,
+  FaShieldAlt,
 } from "react-icons/fa";
+import { NavLink } from "react-router-dom";
 
 const services = [
   {
     number: "01",
-    title: "Audit & Assurance",
+    title: "Corporate Consulting",
     description:
-      "Comprehensive audit and assurance services designed to strengthen financial transparency, accuracy and regulatory compliance.",
-    icon: FaClipboardCheck,
+      "Professional consulting solutions designed to help businesses evaluate operations, improve financial performance and make informed strategic decisions.",
+    icon: FaBuilding,
     features: [
-      "Statutory & Internal Audits",
-      "Tax Audits",
-      "Bank & Insurance Audits",
-      "Due Diligence",
-      "System & Management Audit",
-      "Reviews & Certifications",
+      "Business Valuation",
+      "Virtual CFO Services",
+      "Fixed Assets Management",
+      "Inventory Management",
+      "Pre-Payment Audit",
+      "Financial Modelling",
     ],
   },
   {
     number: "02",
-    title: "Tax Advisory",
+    title: "Bookkeeping & Outsourcing",
     description:
-      "Professional tax advisory and compliance solutions to help businesses and individuals navigate complex taxation requirements.",
-    icon: FaFileInvoiceDollar,
+      "Reliable accounting and bookkeeping support that enables businesses to maintain accurate financial records and focus on their core operations.",
+    icon: FaBookOpen,
     features: [
-      "Income Tax & Wealth Tax",
-      "GST Compliance & Returns",
-      "TDS / TCS Filing",
-      "Tax Assessments & Appeals",
-      "Transfer Pricing",
-      "Tax Registration & Advisory",
+      "Accounts Receivable & Payable",
+      "Bank Reconciliation",
+      "Invoicing Processing",
+      "General Ledger Maintenance",
+      "Financial Statements",
+      "Ageing Reports & Summaries",
     ],
   },
   {
     number: "03",
-    title: "Risk Advisory",
+    title: "Business Advisory",
     description:
-      "Strategic risk management and internal control solutions that help organizations improve business processes and operational efficiency.",
-    icon: FaShieldAlt,
+      "Strategic business advisory services focused on risk identification, internal controls and improving organizational processes and efficiency.",
+    icon: FaChartLine,
     features: [
+      "Risk Assessment",
+      "SOP Development",
+      "Operational Audit",
       "Internal Audit",
-      "Business Process Evaluation",
-      "Internal Control Assessment",
-      "Risk Assessment & Review",
-      "SOP Documentation",
       "SOX Compliance",
+      "Process Improvement",
     ],
   },
   {
     number: "04",
-    title: "Global Business Management",
+    title: "Domestic & International Taxation",
     description:
-      "Integrated business management and financial consulting services supporting organizations in their growth and operational journey.",
+      "Comprehensive taxation consultancy and compliance assistance for businesses and individuals across relevant domestic and international tax matters.",
     icon: FaGlobe,
     features: [
-      "Company Formation",
-      "Corporate Restructuring",
-      "Mergers & Acquisitions",
-      "Accounting & Bookkeeping",
-      "Payroll Management",
-      "Financial Planning & Advisory",
+      "Corporate Taxation",
+      "GST Registration & Returns",
+      "Tax Consultancy",
+      "Tax Planning Advisory",
+      "Income Tax Returns",
+      "ICDS Advisory",
+    ],
+  },
+  {
+    number: "05",
+    title: "Secretarial Services",
+    description:
+      "Corporate secretarial and compliance support to assist organizations with statutory requirements, corporate records and governance processes.",
+    icon: FaFileInvoiceDollar,
+    features: [
+      "Company & LLP Formation",
+      "Annual Return Filings",
+      "Board Meeting Documentation",
+      "Statutory Registers",
+      "Secretarial Compliance Audit",
+      "Corporate Due Diligence",
+    ],
+  },
+  {
+    number: "06",
+    title: "HR Advisory & Payroll Management",
+    description:
+      "Professional HR and payroll management support covering workforce planning, recruitment, employee administration and payroll compliance.",
+    icon: FaUsers,
+    features: [
+      "HR Strategy & Policies",
+      "Manpower Planning",
+      "Recruitment Assistance",
+      "Payroll Processing",
+      "PF & ESIC Compliance",
+      "Employee Management",
     ],
   },
 ];
 
 const highlights = [
   {
-    icon: FaCalculator,
-    title: "Financial Expertise",
-    description: "Professional accounting and financial advisory.",
+    icon: FaHandshake,
+    title: "Client Relationships",
+    description:
+      "Building healthy, long-term relationships through professional support.",
   },
   {
-    icon: FaBalanceScale,
-    title: "Regulatory Compliance",
-    description: "Guidance for statutory and regulatory requirements.",
+    icon: FaLightbulb,
+    title: "Professional Expertise",
+    description:
+      "Experienced professionals delivering practical business solutions.",
+  },
+  {
+    icon: FaShieldAlt,
+    title: "Independent Approach",
+    description:
+      "Simple, transparent and independent professional working.",
   },
   {
     icon: FaChartLine,
-    title: "Business Insights",
-    description: "Strategic insights for informed business decisions.",
-  },
-  {
-    icon: FaHandshake,
-    title: "Client Commitment",
-    description: "Personalized professional service and support.",
+    title: "Value-Added Services",
+    description:
+      "Solutions designed around business requirements and objectives.",
   },
 ];
 
 const Services = () => {
   return (
-    <section className="w-full bg-[#F5F8FC] py-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section className="w-full bg-white overflow-hidden">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* ================= HERO SECTION ================= */}
+      <div className="relative bg-[#142B43] py-24 sm:py-28 lg:py-32">
 
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-12 lg:mb-16">
+        <div className="absolute inset-0 opacity-20">
+          <img
+            src="/images/factpro-services-hero.jpg"
+            alt="Corporate consulting and financial advisory"
+            className="w-full h-full object-cover"
+          />
+        </div>
 
-          <div className="inline-flex items-center gap-2 bg-[#E7F5F5] text-[#078C91] px-5 py-2 rounded-full mb-5">
-            <FaFileAlt className="text-sm" />
-            <span className="text-xs sm:text-sm font-bold uppercase tracking-widest">
-              What We Do
-            </span>
+        <div className="absolute inset-0 bg-gradient-to-r from-[#10263D] via-[#142B43]/90 to-[#142B43]/65" />
+
+        <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14">
+
+          <div className="max-w-3xl">
+
+            <div className="flex items-center gap-3 mb-7">
+              <span className="w-10 h-[2px] bg-[#91C83E]" />
+
+              <span className="text-[#91C83E] text-xs font-bold uppercase tracking-[3px]">
+                Our Services
+              </span>
+            </div>
+
+            <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white leading-[1.12] tracking-tight">
+              Expertise That
+              <span className="block text-[#91C83E] mt-2">
+                Moves Business Forward.
+              </span>
+            </h1>
+
+            <p className="mt-7 text-base sm:text-lg text-gray-300 leading-8 max-w-2xl">
+              From corporate consulting and financial management to
+              taxation, business advisory and HR solutions, Factpro
+              provides integrated professional services to support
+              your business requirements.
+            </p>
+
+            <NavLink
+              to="/contact"
+              className="inline-flex items-center gap-4 mt-9 bg-[#91C83E] text-[#142B43] px-7 py-4 font-bold text-sm hover:bg-white transition-all duration-300 group"
+            >
+              Discuss Your Requirements
+
+              <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
+            </NavLink>
+
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#123B70] leading-tight">
-            Professional Services
-            <span className="block text-[#07969A] mt-2">
-              Designed Around Your Needs
-            </span>
-          </h2>
+        </div>
 
-          <p className="mt-5 text-gray-600 text-base sm:text-lg leading-8">
-            At CSC & Associates, we provide comprehensive financial,
-            taxation, audit and business advisory services backed by
-            professional expertise and a commitment to excellence.
+      </div>
+
+      {/* ================= INTRODUCTION ================= */}
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14 pt-24 lg:pt-28">
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-end">
+
+          <div>
+
+            <div className="flex items-center gap-3 mb-5">
+              <span className="w-9 h-[2px] bg-[#91C83E]" />
+
+              <p className="text-[#82B438] text-xs font-bold uppercase tracking-[2.5px]">
+                What We Do
+              </p>
+            </div>
+
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#142B43] leading-tight">
+              Comprehensive Solutions.
+              <span className="block text-[#83B83B] mt-2">
+                One Professional Approach.
+              </span>
+            </h2>
+
+          </div>
+
+          <p className="text-gray-600 text-base sm:text-lg leading-8 lg:pb-2">
+            Factpro brings together professional knowledge,
+            experience and technology to provide business
+            services across six key areas. Our approach
+            focuses on delivering value-added solutions
+            aligned with the specific needs of our clients.
           </p>
 
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      </div>
+
+      {/* ================= SERVICES GRID ================= */}
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14 py-16 lg:py-20">
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-gray-200 border border-gray-200">
 
           {services.map((service) => {
             const Icon = service.icon;
@@ -142,63 +240,63 @@ const Services = () => {
             return (
               <div
                 key={service.number}
-                className="group relative bg-white rounded-2xl border border-gray-100 p-6 sm:p-8 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 overflow-hidden"
+                className="group bg-white p-7 sm:p-9 lg:p-10 relative hover:bg-[#F8FAF6] transition-colors duration-300"
               >
 
-                {/* Background Number */}
-                <span className="absolute top-5 right-6 text-6xl font-extrabold text-[#123B70]/[0.04]">
-                  {service.number}
-                </span>
+                <div className="flex justify-between items-start mb-9">
 
-                {/* Icon and Title */}
-                <div className="relative flex items-center gap-4 mb-5">
-
-                  <div className="w-14 h-14 shrink-0 flex items-center justify-center rounded-xl bg-[#E8F5F5] text-[#078F94] text-2xl group-hover:bg-[#123B70] group-hover:text-white transition-all duration-300">
+                  <div className="w-14 h-14 flex items-center justify-center bg-[#EEF5E8] text-[#82B438] text-2xl group-hover:bg-[#91C83E] group-hover:text-[#142B43] transition-all duration-300">
                     <Icon />
                   </div>
 
-                  <div>
-                    <span className="text-xs font-bold tracking-widest text-[#07969A]">
-                      SERVICE {service.number}
-                    </span>
-
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#123B70] mt-1">
-                      {service.title}
-                    </h3>
-                  </div>
+                  <span className="text-4xl font-bold text-[#142B43]/10">
+                    {service.number}
+                  </span>
 
                 </div>
 
-                {/* Description */}
-                <p className="text-gray-600 text-sm sm:text-base leading-7 mb-6">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#142B43] leading-snug mb-5 group-hover:text-[#78A932] transition-colors">
+                  {service.title}
+                </h3>
+
+                <p className="text-sm text-gray-600 leading-7 mb-8 min-h-[105px]">
                   {service.description}
                 </p>
 
-                {/* Service Features */}
-                <div className="border-t border-gray-100 pt-5">
+                <div className="border-t border-gray-200 pt-6">
 
-                  <h4 className="text-sm font-bold text-[#123B70] mb-4">
-                    Our Expertise Includes
-                  </h4>
+                  <p className="text-xs font-bold text-[#142B43] uppercase tracking-[1.5px] mb-5">
+                    Key Capabilities
+                  </p>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
+                  <ul className="space-y-3">
 
-                    {service.features.map((feature, index) => (
-                      <div
-                        key={index}
-                        className="flex items-start gap-2 text-sm text-gray-600"
+                    {service.features.map((feature) => (
+                      <li
+                        key={feature}
+                        className="flex items-start gap-3 text-sm text-gray-600"
                       >
-                        <FaArrowRight className="text-[#07969A] text-xs mt-1 shrink-0" />
+
+                        <FaCheck className="text-[#88B83C] text-xs mt-1 shrink-0" />
+
                         <span>{feature}</span>
-                      </div>
+
+                      </li>
                     ))}
 
-                  </div>
+                  </ul>
 
                 </div>
 
-                {/* Bottom Accent */}
-                <div className="absolute bottom-0 left-0 w-0 h-1 bg-[#07969A] group-hover:w-full transition-all duration-500" />
+                <div className="mt-8 flex items-center gap-3 text-[#142B43] font-bold text-xs uppercase tracking-wider group-hover:text-[#82B438] transition-colors">
+
+                  Professional Services
+
+                  <FaArrowRight className="text-xs group-hover:translate-x-2 transition-transform duration-300" />
+
+                </div>
+
+                <div className="absolute bottom-0 left-0 h-[3px] w-0 bg-[#91C83E] group-hover:w-full transition-all duration-500" />
 
               </div>
             );
@@ -206,82 +304,118 @@ const Services = () => {
 
         </div>
 
-        {/* Why Choose Us */}
-        <div className="mt-20 lg:mt-24">
+      </div>
 
-          <div className="text-center mb-10">
+      {/* ================= OUR APPROACH ================= */}
+      <div className="bg-[#F5F7F4] py-20 lg:py-24">
 
-            <p className="text-sm font-bold uppercase tracking-widest text-[#07969A] mb-3">
-              Our Approach
-            </p>
+        <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14">
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#123B70]">
-              Excellence Beyond Numbers
-            </h2>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
-            <p className="mt-4 text-gray-600 max-w-2xl mx-auto leading-7">
-              We combine professional knowledge, practical experience
-              and a client-focused approach to deliver dependable
-              financial and business solutions.
-            </p>
+            <div>
 
-          </div>
+              <div className="flex items-center gap-3 mb-6">
+                <span className="w-10 h-[2px] bg-[#91C83E]" />
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <p className="text-[#82B438] font-bold text-xs uppercase tracking-[2px]">
+                  The Factpro Difference
+                </p>
+              </div>
 
-            {highlights.map((item, index) => {
-              const Icon = item.icon;
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl text-[#142B43] font-bold leading-tight">
+                More Than Services.
+                <span className="block text-[#82B438] mt-2">
+                  A Commitment to Value.
+                </span>
+              </h2>
 
-              return (
-                <div
-                  key={index}
-                  className="bg-white rounded-xl p-6 text-center border border-gray-100 hover:shadow-lg transition-all duration-300"
-                >
+              <p className="mt-7 text-gray-600 leading-8 text-base sm:text-lg">
+                We believe in understanding the unique requirements
+                of every client. Our team works with a focus on
+                professional independence, transparency, technology
+                and long-term relationships.
+              </p>
 
-                  <div className="w-12 h-12 mx-auto flex items-center justify-center rounded-full bg-[#E8F5F5] text-[#078F94] text-xl mb-4">
-                    <Icon />
+              <NavLink
+                to="/about"
+                className="inline-flex items-center gap-4 mt-8 text-[#142B43] font-bold text-sm border-b-2 border-[#91C83E] pb-3 hover:text-[#82B438] transition-colors"
+              >
+                Learn About Factpro
+
+                <FaArrowRight className="text-xs" />
+              </NavLink>
+
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-10">
+
+              {highlights.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <div key={item.title}>
+
+                    <div className="w-12 h-12 flex items-center justify-center bg-white text-[#82B438] text-xl shadow-sm mb-5">
+                      <Icon />
+                    </div>
+
+                    <h3 className="text-lg font-bold text-[#142B43] mb-3">
+                      {item.title}
+                    </h3>
+
+                    <p className="text-sm text-gray-600 leading-7">
+                      {item.description}
+                    </p>
+
                   </div>
+                );
+              })}
 
-                  <h3 className="text-base font-bold text-[#123B70] mb-2">
-                    {item.title}
-                  </h3>
-
-                  <p className="text-sm text-gray-500 leading-6">
-                    {item.description}
-                  </p>
-
-                </div>
-              );
-            })}
+            </div>
 
           </div>
 
         </div>
 
-        {/* CTA Section */}
-        <div className="mt-16 bg-[#123B70] rounded-2xl p-8 sm:p-10 lg:p-12 text-center relative overflow-hidden">
+      </div>
 
-          <div className="absolute -right-16 -top-20 w-64 h-64 rounded-full border-[35px] border-white/5" />
-          <div className="absolute -left-16 -bottom-20 w-64 h-64 rounded-full border-[35px] border-[#07969A]/20" />
+      {/* ================= FINAL CTA ================= */}
+      <div className="relative bg-[#142B43] overflow-hidden">
 
-          <div className="relative z-10">
+        <div className="absolute -right-24 -top-32 w-96 h-96 border-[1px] border-white/10 rounded-full" />
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
-              Looking for Professional Financial Guidance?
-            </h2>
+        <div className="absolute -right-10 -top-20 w-72 h-72 border-[1px] border-[#91C83E]/20 rounded-full" />
 
-            <p className="text-blue-100 mt-4 max-w-2xl mx-auto leading-7">
-              Connect with CSC & Associates for professional audit,
-              taxation, risk advisory and business management services.
+        <div className="relative z-10 max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14 py-20 lg:py-24">
+
+          <div className="max-w-4xl">
+
+            <p className="text-[#91C83E] text-xs font-bold uppercase tracking-[3px] mb-6">
+              Let's Work Together
             </p>
 
-            <a
-              href="/contact"
-              className="inline-flex items-center gap-3 mt-8 bg-[#07969A] hover:bg-white hover:text-[#123B70] text-white font-semibold px-7 py-4 rounded-lg transition-all duration-300"
+            <h2 className="text-3xl sm:text-4xl lg:text-6xl font-bold text-white leading-tight">
+              Let's Find the Right
+              <span className="block text-[#91C83E] mt-2">
+                Solutions for Your Business.
+              </span>
+            </h2>
+
+            <p className="mt-6 text-gray-300 text-base sm:text-lg leading-8 max-w-2xl">
+              Connect with Factpro to discuss your accounting,
+              consulting, taxation and business advisory
+              requirements.
+            </p>
+
+            <NavLink
+              to="/contact"
+              className="inline-flex items-center gap-4 mt-9 bg-[#91C83E] hover:bg-white text-[#142B43] px-8 py-4 font-bold text-sm transition-all duration-300 group"
             >
               Get in Touch
-              <FaArrowRight />
-            </a>
+
+              <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform" />
+            </NavLink>
 
           </div>
 

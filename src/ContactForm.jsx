@@ -4,12 +4,14 @@ import emailjs from "@emailjs/browser";
 
 import {
   FaUser,
-  FaPhone,
+  FaPhoneAlt,
   FaEnvelope,
   FaCommentAlt,
   FaPaperPlane,
   FaMapMarkerAlt,
   FaBuilding,
+  FaGlobe,
+  FaArrowRight,
 } from "react-icons/fa";
 
 const ContactForm = () => {
@@ -21,20 +23,30 @@ const ContactForm = () => {
   });
 
   const [isSending, setIsSending] = useState(false);
+  const [status, setStatus] = useState("");
 
   const handleChange = (e) => {
     const { name, value } = e.target;
 
     setFormData((prev) => ({
       ...prev,
-      [name]: value,
+      [name]:
+        name === "mobile"
+          ? value.replace(/\D/g, "").slice(0, 10)
+          : value,
     }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    if (!/^[0-9]{10}$/.test(formData.mobile)) {
+      setStatus("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+
     setIsSending(true);
+    setStatus("");
 
     try {
       await emailjs.send(
@@ -49,10 +61,7 @@ const ContactForm = () => {
         "yzK-daaglfFUzMHFj"
       );
 
-      alert(
-        "Thank you for contacting CSC & ASSOCIATES. Your enquiry has been submitted successfully."
-      );
-
+      setStatus("success");
       setFormData({
         name: "",
         mobile: "",
@@ -61,153 +70,173 @@ const ContactForm = () => {
       });
     } catch (error) {
       console.error("EmailJS Error:", error);
-
-      alert(
-        "Sorry, we could not submit your enquiry. Please try again later."
-      );
+      setStatus("Unable to submit your enquiry. Please try again.");
     } finally {
       setIsSending(false);
     }
   };
 
+  const inputClass =
+    "w-full bg-white border border-gray-200 rounded-md px-4 py-3.5 text-gray-800 placeholder-gray-400 outline-none transition focus:border-[#8CC63E] focus:ring-2 focus:ring-[#8CC63E]/10";
+
   return (
-    <section className="w-full bg-[#F4F7FA] py-16 sm:py-20 lg:py-24">
+    <section className="bg-white py-16 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        {/* Section Heading */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#159D98] mb-3">
-            Get In Touch
-          </p>
+        {/* Top Heading */}
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-20 items-end mb-14">
+          <div>
+            <p className="text-[#75AC30] font-bold uppercase tracking-[3px] text-sm mb-4">
+              Contact Our Team
+            </p>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#102F59]">
-            Contact CSC & ASSOCIATES
-          </h1>
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-[#102F59] leading-tight">
+              Let's Talk About
+              <span className="block text-[#75AC30]">
+                Your Business.
+              </span>
+            </h1>
+          </div>
 
-          <p className="mt-5 text-gray-600 text-base sm:text-lg leading-8">
-            Looking for professional assistance in Audit, Taxation,
-            Accounting, Risk Advisory or Business Management?
-            Connect with our team to discuss your requirements.
+          <p className="text-gray-500 text-base md:text-lg leading-8 max-w-xl">
+            Every business has unique requirements. Connect with FACTPRO
+            India Private Limited for professional guidance, reliable
+            business solutions and expert assistance.
           </p>
         </div>
 
-        {/* Main Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-10 items-stretch">
+        {/* Main Contact Area */}
+        <div className="grid lg:grid-cols-12 border border-gray-200 rounded-xl overflow-hidden shadow-sm">
 
-          {/* Contact Information */}
-          <div className="lg:col-span-2 bg-[#102F59] rounded-2xl p-7 sm:p-9 text-white relative overflow-hidden">
+          {/* Left Information */}
+          <div className="lg:col-span-4 bg-[#102F59] text-white p-7 sm:p-10 lg:p-11 relative overflow-hidden">
 
-            <div className="absolute -right-16 -top-16 w-56 h-56 rounded-full border-[30px] border-white/5" />
+            <div className="absolute -bottom-24 -left-20 w-72 h-72 rounded-full border-[35px] border-white/5" />
 
             <div className="relative z-10">
-              <span className="text-[#39C3B8] text-sm font-semibold uppercase tracking-widest">
-                Contact Information
+              <span className="text-[#8CC63E] text-xs font-bold uppercase tracking-[3px]">
+                Contact Details
               </span>
 
-              <h2 className="mt-4 text-2xl sm:text-3xl font-bold leading-snug">
-                Let's Start a Professional Conversation
+              <h2 className="text-2xl md:text-3xl font-bold mt-5 leading-snug">
+                We Would Love To Hear From You.
               </h2>
 
-              <p className="mt-5 text-gray-300 leading-7">
-                Our team is committed to providing professional
-                assistance and helping clients make informed
-                financial and business decisions.
+              <p className="text-gray-300 text-sm leading-7 mt-5">
+                Have a business enquiry? Reach out to our team using
+                the details below.
               </p>
 
-              {/* Head Office */}
+              {/* Address */}
               <div className="mt-10">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#25B6AD] flex items-center justify-center">
-                    <FaBuilding className="text-white" />
+                  <div className="w-10 h-10 bg-[#8CC63E] text-[#102F59] rounded-md flex items-center justify-center">
+                    <FaBuilding />
                   </div>
 
-                  <h3 className="text-lg font-bold">
-                    Head Office – Hyderabad
+                  <h3 className="font-bold text-lg">
+                    Head Office
                   </h3>
                 </div>
 
-                <div className="flex items-start gap-3 text-gray-300">
-                  <FaMapMarkerAlt className="mt-1 shrink-0 text-[#39C3B8]" />
+                <div className="flex gap-3">
+                  <FaMapMarkerAlt className="text-[#8CC63E] mt-1 shrink-0" />
 
-                  <p className="text-sm leading-7">
-                    P. No. 46, 1-10-68/8, 102, Alamelu Heights,
-                    Chikoti Gardens, St. No. 3, Begumpet,
-                    Hyderabad, Telangana.
+                  <p className="text-gray-300 text-sm leading-7">
+                    P. No. 46, 1-10-68/8, F. No. 102,
+                    Alamelu Heights, St. No. 3,
+                    Chikoti Gardens, Begumpet,
+                    Hyderabad – 500016.
                   </p>
-                </div>
-
-                <div className="mt-4 flex items-start gap-3 text-gray-300">
-                  <FaPhone className="mt-1 shrink-0 text-[#39C3B8]" />
-
-                  <div className="text-sm leading-7">
-                    <p>040-4006 4798</p>
-                    <p>040-40116755</p>
-                    <p>+91-9849641567</p>
-                  </div>
                 </div>
               </div>
 
-              {/* Branch Office */}
-              <div className="mt-9 pt-8 border-t border-white/15">
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-lg bg-[#25B6AD] flex items-center justify-center">
-                    <FaBuilding className="text-white" />
+              {/* Contact Information */}
+              <div className="mt-9 space-y-6 border-t border-white/15 pt-8">
+
+                <a
+                  href="tel:04040064798"
+                  className="flex items-center gap-4 group"
+                >
+                  <div className="w-10 h-10 bg-white/10 rounded-md flex items-center justify-center text-[#8CC63E] group-hover:bg-[#8CC63E] group-hover:text-[#102F59] transition">
+                    <FaPhoneAlt />
                   </div>
 
-                  <h3 className="text-lg font-bold">
-                    Branch Office – Machilipatnam
-                  </h3>
-                </div>
+                  <div>
+                    <p className="text-xs text-gray-400 uppercase tracking-wider">
+                      Call Us
+                    </p>
+                    <p className="text-sm font-semibold mt-1">
+                      040-4006 4798
+                    </p>
+                  </div>
+                </a>
 
-                <div className="flex items-start gap-3 text-gray-300">
-                  <FaMapMarkerAlt className="mt-1 shrink-0 text-[#39C3B8]" />
+                <a
+                  href="mailto:info@factpro.in"
+                  className="flex items-center gap-4 group"
+                >
+                  <div className="w-10 h-10 bg-white/10 rounded-md flex items-center justify-center text-[#8CC63E] group-hover:bg-[#8CC63E] group-hover:text-[#102F59] transition">
+                    <FaEnvelope />
+                  </div>
 
-                  <p className="text-sm leading-7">
-                    D. No. 14-310, Edepalli,
-                    Machilipatnam, Andhra Pradesh.
-                  </p>
-                </div>
+                  <div>
+                    <p className="text-xs text-gray-400 uppercase tracking-wider">
+                      Email Us
+                    </p>
+                    <p className="text-sm font-semibold mt-1">
+                      info@factpro.in
+                    </p>
+                  </div>
+                </a>
 
-                <div className="mt-4 flex items-center gap-3 text-gray-300">
-                  <FaPhone className="shrink-0 text-[#39C3B8]" />
+                <a
+                  href="https://www.factpro.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-4 group"
+                >
+                  <div className="w-10 h-10 bg-white/10 rounded-md flex items-center justify-center text-[#8CC63E] group-hover:bg-[#8CC63E] group-hover:text-[#102F59] transition">
+                    <FaGlobe />
+                  </div>
 
-                  <p className="text-sm">08672-228741</p>
-                </div>
+                  <div>
+                    <p className="text-xs text-gray-400 uppercase tracking-wider">
+                      Website
+                    </p>
+                    <p className="text-sm font-semibold mt-1">
+                      www.factpro.in
+                    </p>
+                  </div>
+                </a>
               </div>
 
-              {/* Website */}
-              <div className="mt-9 pt-7 border-t border-white/15">
-                <div className="flex items-center gap-3">
-                  <FaEnvelope className="text-[#39C3B8]" />
-
-                  <a
-                    href="https://www.cscassociates.in"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-sm text-gray-200 hover:text-[#39C3B8] transition"
-                  >
-                    www.cscassociates.in
-                  </a>
-                </div>
+              <div className="mt-10 pt-7 border-t border-white/15">
+                <p className="text-xs text-[#8CC63E] font-bold uppercase tracking-widest">
+                  Our Philosophy
+                </p>
+                <p className="mt-3 text-lg font-semibold">
+                  Integrity | Commitment | Intelligence
+                </p>
               </div>
             </div>
           </div>
 
-          {/* Contact Form */}
-          <div className="lg:col-span-3 bg-white rounded-2xl shadow-lg border border-gray-100 p-6 sm:p-9 lg:p-11">
+          {/* Right Form */}
+          <div className="lg:col-span-8 p-7 sm:p-10 lg:p-14 bg-[#F8FAFC]">
 
-            <div className="mb-8">
-              <span className="text-[#159D98] text-sm font-bold uppercase tracking-widest">
-                Send Us An Enquiry
-              </span>
+            <div className="mb-9">
+              <p className="text-[#75AC30] text-xs font-bold uppercase tracking-[3px]">
+                Enquiry Form
+              </p>
 
-              <h2 className="mt-3 text-2xl sm:text-3xl font-bold text-[#102F59]">
-                How Can We Assist You?
+              <h2 className="text-2xl sm:text-3xl font-bold text-[#102F59] mt-3">
+                Send Us Your Enquiry
               </h2>
 
-              <p className="mt-3 text-gray-500 leading-7">
-                Please share your details and requirements.
-                Our team will get in touch with you.
+              <p className="text-gray-500 text-sm mt-3 leading-7">
+                Please complete the form and provide a brief description
+                of the assistance you require.
               </p>
             </div>
 
@@ -219,53 +248,53 @@ const ContactForm = () => {
                   htmlFor="name"
                   className="block text-sm font-semibold text-[#102F59] mb-2"
                 >
-                  Full Name
+                  Your Full Name *
                 </label>
 
                 <div className="relative">
-                  <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[#159D98]" />
+                  <FaUser className="absolute left-4 top-1/2 -translate-y-1/2 text-[#75AC30]" />
 
                   <input
-                    type="text"
                     id="name"
                     name="name"
+                    type="text"
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="Enter your full name"
-                    required
                     autoComplete="name"
-                    className="w-full pl-11 pr-4 py-3.5 rounded-lg border border-gray-300 outline-none text-gray-800 placeholder-gray-400 focus:border-[#159D98] focus:ring-2 focus:ring-[#159D98]/10 transition"
+                    required
+                    className={`${inputClass} pl-11`}
                   />
                 </div>
               </div>
 
-              {/* Mobile and Email */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {/* Phone and Email */}
+              <div className="grid sm:grid-cols-2 gap-6">
 
                 <div>
                   <label
                     htmlFor="mobile"
                     className="block text-sm font-semibold text-[#102F59] mb-2"
                   >
-                    Mobile Number
+                    Mobile Number *
                   </label>
 
                   <div className="relative">
-                    <FaPhone className="absolute left-4 top-1/2 -translate-y-1/2 text-[#159D98]" />
+                    <FaPhoneAlt className="absolute left-4 top-1/2 -translate-y-1/2 text-[#75AC30]" />
 
                     <input
-                      type="tel"
                       id="mobile"
                       name="mobile"
+                      type="tel"
                       value={formData.mobile}
                       onChange={handleChange}
                       placeholder="10-digit mobile number"
-                      required
                       maxLength={10}
                       pattern="[0-9]{10}"
                       inputMode="numeric"
                       autoComplete="tel"
-                      className="w-full pl-11 pr-3 py-3.5 rounded-lg border border-gray-300 outline-none text-gray-800 placeholder-gray-400 focus:border-[#159D98] focus:ring-2 focus:ring-[#159D98]/10 transition"
+                      required
+                      className={`${inputClass} pl-11`}
                     />
                   </div>
                 </div>
@@ -275,22 +304,22 @@ const ContactForm = () => {
                     htmlFor="email"
                     className="block text-sm font-semibold text-[#102F59] mb-2"
                   >
-                    Email Address
+                    Email Address *
                   </label>
 
                   <div className="relative">
-                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-[#159D98]" />
+                    <FaEnvelope className="absolute left-4 top-1/2 -translate-y-1/2 text-[#75AC30]" />
 
                     <input
-                      type="email"
                       id="email"
                       name="email"
+                      type="email"
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="Enter your email"
-                      required
                       autoComplete="email"
-                      className="w-full pl-11 pr-3 py-3.5 rounded-lg border border-gray-300 outline-none text-gray-800 placeholder-gray-400 focus:border-[#159D98] focus:ring-2 focus:ring-[#159D98]/10 transition"
+                      required
+                      className={`${inputClass} pl-11`}
                     />
                   </div>
                 </div>
@@ -302,48 +331,75 @@ const ContactForm = () => {
                   htmlFor="message"
                   className="block text-sm font-semibold text-[#102F59] mb-2"
                 >
-                  Your Requirements / Message
+                  How Can We Assist You? *
                 </label>
 
                 <div className="relative">
-                  <FaCommentAlt className="absolute left-4 top-4 text-[#159D98]" />
+                  <FaCommentAlt className="absolute left-4 top-4 text-[#75AC30]" />
 
                   <textarea
                     id="message"
                     name="message"
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Please describe your requirements related to audit, taxation, accounting or other professional services..."
-                    required
+                    placeholder="Describe your business requirements..."
                     rows={6}
-                    className="w-full pl-11 pr-4 py-3.5 rounded-lg border border-gray-300 outline-none text-gray-800 placeholder-gray-400 resize-none focus:border-[#159D98] focus:ring-2 focus:ring-[#159D98]/10 transition"
+                    required
+                    className={`${inputClass} pl-11 resize-none`}
                   />
                 </div>
               </div>
+
+              {/* Status */}
+              {status && (
+                <div
+                  className={`rounded-md p-3 text-sm ${
+                    status === "success"
+                      ? "bg-green-50 text-green-700"
+                      : "bg-red-50 text-red-600"
+                  }`}
+                  role="status"
+                  aria-live="polite"
+                >
+                  {status === "success"
+                    ? "Thank you! Your enquiry has been submitted successfully."
+                    : status}
+                </div>
+              )}
 
               {/* Submit */}
               <button
                 type="submit"
                 disabled={isSending}
-                className={`w-full flex items-center justify-center gap-3 px-6 py-4 rounded-lg text-white font-semibold transition-all duration-300 shadow-md ${
-                  isSending
-                    ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-[#102F59] hover:bg-[#087E83] hover:shadow-lg"
-                }`}
+                className="w-full sm:w-auto min-w-56 flex items-center justify-center gap-4 bg-[#102F59] hover:bg-[#75AC30] hover:text-[#102F59] text-white px-8 py-4 rounded-md font-bold transition duration-300 disabled:opacity-60 disabled:cursor-not-allowed"
               >
-                <FaPaperPlane />
+                {isSending ? "Sending..." : "Send Enquiry"}
 
-                {isSending ? "Submitting Enquiry..." : "Submit Enquiry"}
+                {!isSending && <FaPaperPlane />}
               </button>
 
-              <p className="text-xs text-center text-gray-500">
-                Thank you for considering CSC & ASSOCIATES.
-                We look forward to hearing from you.
+              <p className="text-xs text-gray-400 leading-6">
+                By submitting this form, you agree to share your
+                information with FACTPRO India Private Limited for
+                responding to your enquiry.
               </p>
 
             </form>
           </div>
         </div>
+
+        {/* Bottom Footer Line */}
+        <div className="mt-10 flex flex-col sm:flex-row justify-between gap-3 border-t border-gray-200 pt-6">
+          <p className="text-sm text-gray-500">
+            © {new Date().getFullYear()} FACTPRO India Private Limited.
+          </p>
+
+          <p className="text-sm text-[#102F59] font-semibold">
+            Professional Business Solutions
+            <FaArrowRight className="inline ml-2 text-[#75AC30]" />
+          </p>
+        </div>
+
       </div>
     </section>
   );

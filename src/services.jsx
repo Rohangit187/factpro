@@ -1,374 +1,476 @@
 
 import React from "react";
 import {
-  FaFileInvoiceDollar,
-  FaBalanceScale,
-  FaShieldAlt,
-  FaGlobe,
-  FaCheckCircle,
   FaArrowRight,
+  FaBookOpen,
   FaBuilding,
-  FaClipboardCheck,
-  FaSearch,
   FaCalculator,
-  FaFileAlt,
   FaChartLine,
+  FaCheckCircle,
+  FaClipboardCheck,
+  FaGlobe,
   FaHandshake,
-  FaUsers,
-  FaBriefcase,
   FaLandmark,
+  FaShieldAlt,
+  FaUsers,
 } from "react-icons/fa";
-import { NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 const services = [
   {
     number: "01",
-    title: "Audit & Assurance",
-    subtitle: "Accuracy. Transparency. Confidence.",
+    title: "Corporate Consulting",
+    subtitle: "Strategic Financial & Corporate Solutions",
     description:
-      "We provide comprehensive audit and assurance services through a team of qualified Chartered Accountants, helping businesses maintain financial transparency, compliance and effective decision-making.",
-    icon: FaFileInvoiceDollar,
-    color: "from-[#173B65] to-[#245783]",
-    services: [
-      "Statutory audits of public listed and private limited companies",
-      "Tax audits under the Income Tax Act",
-      "Bank audits – Statutory and Concurrent Audits",
-      "Reviews, certifications and agreed-upon procedures",
-      "Insurance company audits",
-      "Due diligence services",
-      "System and management audits",
-      "Certifications required under various statutes and contractual obligations",
+      "Professional consulting solutions to improve financial performance, business efficiency and strategic decision-making.",
+    icon: FaBuilding,
+    items: [
+      "Business Valuation",
+      "Financial Modelling and Forecasting",
+      "Virtual CFO Services",
+      "Pre-Payment Audit",
+      "Inventory Management",
+      "Fixed Assets Management",
+      "Financial Bidding and Costing",
+      "Financial Planning and MIS",
     ],
   },
   {
     number: "02",
-    title: "Tax Advisory",
-    subtitle: "Strategic Tax Planning & Compliance.",
+    title: "Bookkeeping & Outsourcing",
+    subtitle: "Reliable Accounting. Better Business Control.",
     description:
-      "We specialize in providing effective Income Tax and Indirect Tax services to individuals, small-scale and medium-scale businesses, covering tax compliance, assessments, advisory and appeals.",
-    icon: FaBalanceScale,
-    color: "from-[#087E83] to-[#25B6AD]",
-    groups: [
-      {
-        heading: "Income Tax & Wealth Tax",
-        items: [
-          "Filing of Income Tax Returns",
-          "Filing of TDS / TCS forms",
-          "Certifications under Income Tax",
-          "Filing and attending appeals",
-          "Assessments and surveys",
-          "Transfer Pricing",
-          "Society / Trust formation and compliance",
-        ],
-      },
-      {
-        heading: "Indirect Taxes",
-        items: [
-          "GST compliances",
-          "Excise, Customs and Service Tax",
-          "VAT, CST and Professional Tax",
-          "Tax registration services",
-          "Filing of returns and monthly compliances",
-          "Assessments and appeals",
-        ],
-      },
+      "Comprehensive accounting and bookkeeping solutions that help businesses maintain accurate financial records and streamline operations.",
+    icon: FaBookOpen,
+    items: [
+      "Accounts Receivable and Payable",
+      "Bank Reconciliation",
+      "Invoice Processing",
+      "Journal Entry Management",
+      "General Ledger Maintenance",
+      "Expense Ledger Maintenance",
+      "Ageing Reports and Summaries",
+      "Financial Statement Preparation",
+      "Trial Balance and Profit & Loss",
     ],
   },
   {
     number: "03",
-    title: "Risk Advisory",
-    subtitle: "Strengthening Controls. Managing Risks.",
+    title: "Business Advisory",
+    subtitle: "Building Efficient & Sustainable Businesses",
     description:
-      "Our risk advisory services focus on evaluating business processes, internal controls and compliance systems to help organizations identify risks and improve operational effectiveness.",
-    icon: FaShieldAlt,
-    color: "from-[#173B65] to-[#245783]",
-    services: [
-      "Internal audit",
-      "Evaluation of business processes",
-      "Evaluation of compliance with internal policies, procedures and external regulations",
-      "Assessment of the effectiveness and efficiency of business processes and related internal controls",
-      "Evaluation of the accuracy of accounting information systems",
-      "Risk evaluation covering information technology and general business processes",
-      "Project audit",
-      "Risk assessment and review",
-      "Standard Operating Procedure (SOP) manuals",
-      "Development of Risk Control Matrices",
-      "Sarbanes-Oxley (SOX) compliance",
+      "We help organizations strengthen internal controls, identify business risks and improve operational performance.",
+    icon: FaChartLine,
+    items: [
+      "Internal Audit",
+      "Risk Assessment",
+      "SOP Development",
+      "Operational Audit",
+      "SOX Compliance",
+      "Internal Control Evaluation",
+      "Business Process Improvement",
+      "Risk Monitoring",
     ],
   },
   {
     number: "04",
-    title: "Global Business Management",
-    subtitle: "Business Support Beyond Boundaries.",
+    title: "Taxation Advisory",
+    subtitle: "Professional Tax Planning & Compliance",
     description:
-      "We assist businesses with corporate matters, business restructuring, outsourcing and financial management, along with financial reporting under various international accounting frameworks.",
-    icon: FaGlobe,
-    color: "from-[#087E83] to-[#25B6AD]",
-    services: [
-      "Company formation",
-      "Matters related to Registrar of Companies (ROC) and Company Law Board",
-      "Corporate restructuring",
-      "Mergers and acquisitions",
-      "Process outsourcing",
-      "Preparation and maintenance of books of accounts",
-      "Payroll processing",
-      "Expense and claims processing",
-      "Project report preparation and financing arrangements",
-      "Financial planning advisory services",
-      "Translation of financial statements in accordance with Ind AS, IFRS and US GAAP",
+      "Professional taxation assistance for businesses and individuals covering direct taxation, GST and regulatory requirements.",
+    icon: FaCalculator,
+    groups: [
+      {
+        heading: "Corporate Taxation",
+        items: [
+          "Corporate Tax Return and Audit",
+          "Withholding Tax Advisory",
+          "Tax Consultancy",
+          "Tax Planning",
+          "Form 15CB Certification",
+          "Tax Due Diligence",
+        ],
+      },
+      {
+        heading: "Goods & Services Tax",
+        items: [
+          "GST Registration",
+          "GST Return Filing",
+          "GST Consultancy",
+          "GST Due Diligence",
+          "GST Health Check",
+          "GST Assessment Support",
+        ],
+      },
+      {
+        heading: "Individual Taxation & ICDS",
+        items: [
+          "Books of Accounts Review",
+          "Tax Audit",
+          "Income Tax Computation",
+          "Income Tax Return Filing",
+          "ICDS Advisory",
+        ],
+      },
+    ],
+  },
+  {
+    number: "05",
+    title: "Secretarial Services",
+    subtitle: "Corporate Governance & Regulatory Support",
+    description:
+      "Corporate secretarial and compliance support to assist organizations with statutory documentation and regulatory obligations.",
+    icon: FaClipboardCheck,
+    items: [
+      "Company, LLP and OPC Formation",
+      "Company Name Changes",
+      "Company Dissolution and Strike Off",
+      "Annual General Meetings",
+      "Board Meeting Documentation",
+      "Statutory Register Maintenance",
+      "Annual Returns and Accounts Filing",
+      "XBRL Financial Statement Filing",
+      "Secretarial Due Diligence",
+      "Secretarial Compliance Audit",
+      "Share Capital Management",
+    ],
+  },
+  {
+    number: "06",
+    title: "HR Advisory & Payroll",
+    subtitle: "People Management. Operational Excellence.",
+    description:
+      "Structured HR advisory, recruitment and payroll management solutions to support workforce administration and organizational development.",
+    icon: FaUsers,
+    groups: [
+      {
+        heading: "HR Strategy",
+        items: [
+          "HR Policies and Procedures",
+          "Manpower Planning",
+          "Organization Structure",
+          "Job Description Development",
+          "Employee Scorecards",
+        ],
+      },
+      {
+        heading: "Recruitment",
+        items: [
+          "Talent Acquisition",
+          "Interview Assistance",
+          "Background Verification",
+          "Appointment Letters",
+          "Employee File Management",
+        ],
+      },
+      {
+        heading: "Payroll Management",
+        items: [
+          "Monthly Payroll Preparation",
+          "Attendance Management",
+          "Salary Slip Distribution",
+          "Employee Tax Computation",
+          "Full and Final Settlement",
+          "PF, ESIC and LWF Compliance",
+          "HR Audit and Training",
+        ],
+      },
     ],
   },
 ];
 
-const additionalExpertise = [
+const expertise = [
   {
-    icon: FaBuilding,
-    title: "Corporate Compliance",
-    desc: "Support for statutory and regulatory requirements.",
+    icon: FaLandmark,
+    title: "Financial Management",
+    description:
+      "Structured financial planning, reporting and management support.",
   },
   {
-    icon: FaCalculator,
-    title: "Accounting Services",
-    desc: "Accounting, financial records and reporting support.",
+    icon: FaShieldAlt,
+    title: "Compliance Support",
+    description:
+      "Professional assistance with statutory and corporate compliance.",
   },
   {
-    icon: FaChartLine,
-    title: "Financial Advisory",
-    desc: "Financial planning and business advisory services.",
+    icon: FaGlobe,
+    title: "Professional Advisory",
+    description:
+      "Business-focused guidance across multiple management functions.",
   },
   {
     icon: FaHandshake,
-    title: "Business Advisory",
-    desc: "Professional guidance for business decisions and management.",
+    title: "Client Partnership",
+    description:
+      "Building professional relationships through integrity and commitment.",
   },
 ];
 
-const Services = () => {
+function ServiceCard({ service }) {
+  const Icon = service.icon;
+
   return (
-    <main className="bg-white pt-20">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white transition duration-300 hover:-translate-y-1 hover:border-[#8CC63E] hover:shadow-xl">
 
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-[#102F59] py-20 md:py-28">
-        <div className="absolute -top-24 -right-20 h-72 w-72 rounded-full bg-[#25B6AD]/10" />
-        <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-white/5" />
+      <div className="relative overflow-hidden bg-[#102F59] p-7 md:p-9">
+        <div className="absolute -right-12 -top-12 h-48 w-48 rounded-full border-[25px] border-white/5 transition-transform duration-500 group-hover:scale-110" />
 
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 text-[#39C3B8] text-sm font-semibold uppercase tracking-[0.2em]">
-              <span className="w-8 h-[2px] bg-[#39C3B8]" />
-              What We Do
+        <div className="relative flex items-center justify-between">
+          <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#8CC63E] text-2xl text-[#102F59]">
+            <Icon />
+          </div>
+
+          <span className="text-5xl font-bold text-white/20">
+            {service.number}
+          </span>
+        </div>
+
+        <div className="relative mt-8">
+          <h3 className="text-2xl font-bold text-white md:text-3xl">
+            {service.title}
+          </h3>
+
+          <p className="mt-3 text-sm font-semibold text-[#A9D66C]">
+            {service.subtitle}
+          </p>
+
+          <p className="mt-5 leading-7 text-gray-300">
+            {service.description}
+          </p>
+        </div>
+      </div>
+
+      <div className="flex-1 p-7 md:p-9">
+        {service.groups ? (
+          <div className="space-y-7">
+            {service.groups.map((group) => (
+              <div key={group.heading}>
+                <h4 className="mb-4 flex items-center gap-3 font-bold text-[#102F59]">
+                  <span className="h-6 w-1 rounded-full bg-[#8CC63E]" />
+                  {group.heading}
+                </h4>
+
+                <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2 text-sm leading-6 text-gray-600"
+                    >
+                      <FaCheckCircle className="mt-1 shrink-0 text-[#8CC63E]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {service.items.map((item) => (
+              <li
+                key={item}
+                className="flex items-start gap-3 text-sm leading-6 text-gray-600"
+              >
+                <FaCheckCircle className="mt-1 shrink-0 text-[#8CC63E]" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50 px-7 py-5 md:px-9">
+        <span className="text-xs font-bold tracking-wide text-[#102F59]">
+          FACTPRO
+        </span>
+
+        <Link
+          to="/contact"
+          className="inline-flex items-center gap-2 text-sm font-bold text-[#75AC30] transition hover:text-[#102F59]"
+        >
+          Enquire Now
+          <FaArrowRight />
+        </Link>
+      </div>
+    </article>
+  );
+}
+
+export default function Services() {
+  return (
+    <main className="overflow-hidden bg-white pt-20">
+
+      {/* HERO SECTION */}
+      <section className="relative overflow-hidden bg-[#102F59]">
+        <div className="absolute -right-20 -top-20 h-96 w-96 rounded-full border border-white/10" />
+        <div className="absolute right-10 top-20 h-64 w-64 rounded-full bg-[#8CC63E]/10 blur-3xl" />
+
+        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
+          <div className="max-w-4xl">
+
+            <span className="inline-flex items-center gap-3 rounded-full border border-[#8CC63E]/40 px-5 py-2 text-sm font-semibold uppercase tracking-widest text-[#A9D66C]">
+              <span className="h-2 w-2 rounded-full bg-[#8CC63E]" />
+              Our Professional Services
             </span>
 
-            <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight">
-              Professional Services
-              <span className="block text-[#39C3B8]">
-                Built on Expertise
+            <h1 className="mt-8 text-4xl font-bold leading-tight text-white sm:text-5xl lg:text-7xl">
+              Expertise That
+              <span className="block text-[#8CC63E]">
+                Moves Business Forward.
               </span>
             </h1>
 
-            <p className="mt-6 max-w-2xl text-gray-200 text-base md:text-lg leading-8">
-              At CSC & ASSOCIATES, we offer comprehensive professional
-              services across Audit, Taxation, Risk Advisory and Global
-              Business Management, backed by decades of experience and
-              technical expertise.
+            <p className="mt-7 max-w-2xl text-base leading-8 text-gray-300 md:text-lg">
+              Integrated corporate consulting, accounting, taxation,
+              business advisory and HR solutions designed to support
+              your organization's financial and operational needs.
             </p>
 
-            <div className="mt-9 flex flex-wrap gap-4">
-              <NavLink
+            <div className="mt-10 flex flex-wrap gap-4">
+              <Link
                 to="/contact"
-                className="inline-flex items-center gap-3 rounded-md bg-[#25B6AD] px-7 py-4 font-semibold text-white hover:bg-[#1A9E97] transition"
+                className="inline-flex items-center gap-3 rounded-lg bg-[#8CC63E] px-7 py-4 font-bold text-[#102F59] transition hover:bg-white"
               >
                 Discuss Your Requirements
                 <FaArrowRight />
-              </NavLink>
+              </Link>
 
               <a
                 href="#our-services"
-                className="inline-flex items-center gap-2 rounded-md border border-white/40 px-7 py-4 font-semibold text-white hover:bg-white/10 transition"
+                className="inline-flex items-center gap-3 rounded-lg border border-white/30 px-7 py-4 font-semibold text-white transition hover:bg-white/10"
               >
                 Explore Services
+                <FaArrowRight />
               </a>
             </div>
           </div>
 
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-5 border-t border-white/20 pt-8">
+          <div className="mt-20 grid grid-cols-2 gap-7 border-t border-white/20 pt-9 md:grid-cols-4">
             {[
-              { value: "1978", label: "Practice Since" },
-              { value: "40+", label: "Years of Experience" },
-              { value: "4", label: "Core Service Areas" },
-              { value: "2", label: "Office Locations" },
-            ].map((item) => (
-              <div key={item.label}>
-                <h3 className="text-3xl md:text-4xl font-bold text-[#39C3B8]">
-                  {item.value}
+              ["06", "Core Service Areas"],
+              ["360°", "Business Perspective"],
+              ["01", "Integrated Approach"],
+              ["100%", "Service Commitment"],
+            ].map(([value, label]) => (
+              <div key={label}>
+                <h3 className="text-3xl font-bold text-[#8CC63E] md:text-4xl">
+                  {value}
                 </h3>
-                <p className="mt-2 text-sm text-gray-200">{item.label}</p>
+                <p className="mt-2 text-sm text-gray-300">{label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Introduction */}
-      <section className="py-16 md:py-20">
-        <div className="max-w-4xl mx-auto px-5 text-center">
-          <span className="text-[#159D98] text-sm font-bold uppercase tracking-[0.18em]">
-            Our Expertise
+      {/* INTRODUCTION */}
+      <section className="px-5 py-20 md:py-24">
+        <div className="mx-auto max-w-5xl text-center">
+          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#75AC30]">
+            What We Do
           </span>
 
-          <h2 className="mt-4 text-3xl md:text-4xl font-bold text-[#102F59]">
-            Comprehensive Professional Solutions
+          <h2 className="mt-5 text-3xl font-bold text-[#102F59] md:text-5xl">
+            Comprehensive Solutions.
+            <span className="block text-[#75AC30]">
+              Professional Excellence.
+            </span>
           </h2>
 
-          <p className="mt-6 text-gray-600 leading-8 text-base md:text-lg">
-            Our professional practice combines extensive industry
-            experience with technical and technological updates. We aim
-            to deliver high-quality services, communicate facts clearly
-            and assist our clients in making informed business decisions.
+          <p className="mt-7 text-base leading-8 text-gray-600 md:text-lg">
+            Factpro India Private Limited provides professional
+            business services in accounting, management reporting,
+            corporate consulting, taxation and business advisory.
+            Our approach combines professional knowledge and
+            practical solutions to address business requirements.
           </p>
-        </div>
-      </section>
 
-      {/* Main Services */}
-      <section id="our-services" className="pb-20 md:pb-28">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {services.map((item) => {
-              const Icon = item.icon;
-
-              return (
-                <article
-                  key={item.number}
-                  className="group flex flex-col rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-xl hover:border-[#25B6AD]/50 transition duration-300 overflow-hidden"
-                >
-                  {/* Card Header */}
-                  <div className="bg-[#F5F8FB] p-7 md:p-9">
-                    <div className="flex items-start justify-between gap-4">
-                      <div
-                        className={`flex h-16 w-16 items-center justify-center rounded-xl bg-gradient-to-br ${item.color} text-white text-2xl shadow-lg`}
-                      >
-                        <Icon />
-                      </div>
-
-                      <span className="text-4xl font-bold text-gray-200">
-                        {item.number}
-                      </span>
-                    </div>
-
-                    <h3 className="mt-7 text-2xl md:text-3xl font-bold text-[#102F59]">
-                      {item.title}
-                    </h3>
-
-                    <p className="mt-2 text-[#159D98] font-semibold text-sm tracking-wide">
-                      {item.subtitle}
-                    </p>
-
-                    <p className="mt-5 text-gray-600 leading-7">
-                      {item.description}
-                    </p>
-                  </div>
-
-                  {/* Card Details */}
-                  <div className="flex-1 p-7 md:p-9">
-                    {item.groups ? (
-                      <div className="space-y-7">
-                        {item.groups.map((group) => (
-                          <div key={group.heading}>
-                            <h4 className="mb-4 text-lg font-bold text-[#102F59] flex items-center gap-2">
-                              <span className="h-5 w-1 rounded-full bg-[#25B6AD]" />
-                              {group.heading}
-                            </h4>
-
-                            <ul className="space-y-3">
-                              {group.items.map((service) => (
-                                <li
-                                  key={service}
-                                  className="flex items-start gap-3 text-gray-600 text-sm md:text-base leading-6"
-                                >
-                                  <FaCheckCircle className="mt-1 shrink-0 text-[#25B6AD]" />
-                                  <span>{service}</span>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <ul className="space-y-4">
-                        {item.services.map((service) => (
-                          <li
-                            key={service}
-                            className="flex items-start gap-3 text-gray-600 text-sm md:text-base leading-6"
-                          >
-                            <FaCheckCircle className="mt-1 shrink-0 text-[#25B6AD]" />
-                            <span>{service}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-
-                  {/* Card Footer */}
-                  <div className="border-t border-gray-100 px-7 md:px-9 py-5 flex items-center justify-between">
-                    <span className="text-sm font-semibold text-[#102F59]">
-                      CSC & ASSOCIATES
-                    </span>
-
-                    <NavLink
-                      to="/contact"
-                      className="inline-flex items-center gap-2 text-sm font-bold text-[#159D98] hover:text-[#102F59] transition"
-                    >
-                      Enquire Now
-                      <FaArrowRight />
-                    </NavLink>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="mt-9 flex flex-wrap justify-center gap-4">
+            {["Integrity", "Commitment", "Intelligence"].map((item) => (
+              <span
+                key={item}
+                className="rounded-full border border-[#8CC63E]/40 bg-[#F5F9EF] px-6 py-3 text-sm font-bold text-[#547F20]"
+              >
+                {item}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Additional Expertise */}
-      <section className="bg-[#F4F7FA] py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-14">
-            <span className="text-[#159D98] text-sm font-bold uppercase tracking-[0.18em]">
-              Our Professional Approach
-            </span>
+      {/* MAIN SERVICES */}
+      <section
+        id="our-services"
+        className="bg-[#F6F8FA] px-5 py-20 md:py-28"
+      >
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#75AC30]">
+                Our Expertise
+              </span>
 
-            <h2 className="mt-4 text-3xl md:text-4xl font-bold text-[#102F59]">
-              Supporting Your Business at Every Step
-            </h2>
+              <h2 className="mt-4 text-3xl font-bold text-[#102F59] md:text-5xl">
+                Services Designed Around Your Business
+              </h2>
+            </div>
 
-            <p className="mt-5 text-gray-600 leading-7">
-              Our range of professional services is designed to support
-              businesses and individuals across accounting, compliance,
-              taxation and management advisory requirements.
+            <p className="max-w-md leading-7 text-gray-600">
+              Discover our range of professional services
+              developed to support your financial and
+              operational requirements.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {additionalExpertise.map((item) => {
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+            {services.map((service) => (
+              <ServiceCard key={service.number} service={service} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROFESSIONAL EXPERTISE */}
+      <section className="px-5 py-20 md:py-24">
+        <div className="mx-auto max-w-7xl">
+
+          <div className="mx-auto mb-14 max-w-3xl text-center">
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#75AC30]">
+              Our Professional Approach
+            </span>
+
+            <h2 className="mt-5 text-3xl font-bold text-[#102F59] md:text-5xl">
+              More Than Professional Services
+            </h2>
+
+            <p className="mt-5 leading-8 text-gray-600">
+              We believe in building long-term relationships through
+              transparency, professional guidance and commitment.
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {expertise.map((item) => {
               const Icon = item.icon;
 
               return (
                 <div
                   key={item.title}
-                  className="rounded-xl bg-white border border-gray-100 p-7 hover:shadow-lg transition"
+                  className="group rounded-2xl border border-gray-200 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-[#8CC63E] hover:shadow-xl"
                 >
-                  <div className="h-12 w-12 flex items-center justify-center rounded-lg bg-[#E6F6F4] text-[#159D98] text-xl">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-[#EFF6E5] text-2xl text-[#75AC30] transition group-hover:bg-[#8CC63E] group-hover:text-white">
                     <Icon />
                   </div>
 
-                  <h3 className="mt-5 text-lg font-bold text-[#102F59]">
+                  <h3 className="mt-6 text-xl font-bold text-[#102F59]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-3 text-sm text-gray-600 leading-6">
-                    {item.desc}
+                  <p className="mt-4 text-sm leading-7 text-gray-600">
+                    {item.description}
                   </p>
+
+                  <div className="mt-6 h-1 w-12 rounded-full bg-[#8CC63E] transition-all group-hover:w-20" />
                 </div>
               );
             })}
@@ -376,110 +478,130 @@ const Services = () => {
         </div>
       </section>
 
-      {/* Experience Section */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="relative overflow-hidden rounded-2xl bg-[#102F59] px-7 py-12 md:px-14 md:py-16">
-            <div className="absolute -right-16 -top-20 h-64 w-64 rounded-full border-[35px] border-white/5" />
+      {/* WHY FACTPRO */}
+      <section className="bg-[#F5F8FA] px-5 py-20 md:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
 
-            <div className="relative grid lg:grid-cols-2 gap-10 items-center">
-              <div>
-                <span className="text-[#39C3B8] text-sm font-bold uppercase tracking-[0.18em]">
-                  Experience Since 1978
-                </span>
+          <div>
+            <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#75AC30]">
+              Why Factpro
+            </span>
 
-                <h2 className="mt-4 text-3xl md:text-4xl font-bold text-white leading-tight">
-                  Professional Expertise.
-                  <span className="block text-[#39C3B8]">
-                    Trusted Relationships.
-                  </span>
-                </h2>
+            <h2 className="mt-5 text-3xl font-bold leading-tight text-[#102F59] md:text-5xl">
+              Professional Expertise.
+              <span className="block text-[#75AC30]">
+                Meaningful Business Value.
+              </span>
+            </h2>
 
-                <p className="mt-5 text-gray-200 leading-8">
-                  Established by CA C. Seshacharyulu, CSC & ASSOCIATES
-                  brings together more than four decades of professional
-                  experience and the next generation of leadership led
-                  by Kishore C.
-                </p>
+            <p className="mt-6 leading-8 text-gray-600">
+              Our professional approach focuses on understanding
+              client requirements and delivering practical,
+              structured business solutions.
+            </p>
 
-                <p className="mt-4 text-gray-200 leading-8">
-                  Our expertise includes Audit, Accounting, Direct and
-                  Indirect Taxation, International GAAPs and Business
-                  Management Advisory services.
-                </p>
+            <div className="mt-9 space-y-5">
+              {[
+                "Client-focused business solutions",
+                "Integrity and transparency",
+                "Professional and practical guidance",
+                "Technology-driven working practices",
+                "Commitment to quality and timely delivery",
+              ].map((item) => (
+                <div key={item} className="flex items-start gap-4">
+                  <FaCheckCircle className="mt-1 shrink-0 text-xl text-[#8CC63E]" />
+                  <p className="font-medium leading-7 text-gray-700">
+                    {item}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
 
-                <NavLink
-                  to="/about"
-                  className="mt-8 inline-flex items-center gap-3 rounded-md bg-[#25B6AD] px-7 py-4 text-white font-semibold hover:bg-[#1A9E97] transition"
-                >
-                  Know More About Us
-                  <FaArrowRight />
-                </NavLink>
+          <div className="relative overflow-hidden rounded-2xl bg-[#102F59] p-8 md:p-12">
+            <div className="absolute -right-16 -top-16 h-56 w-56 rounded-full border-[30px] border-white/5" />
+
+            <div className="relative">
+              <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-[#8CC63E] text-3xl text-[#102F59]">
+                <FaHandshake />
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                {[
-                  { value: "40+", label: "Years of Experience" },
-                  { value: "5", label: "Partners / Directors" },
-                  { value: "40", label: "People Strength" },
-                  { value: "2", label: "Office Locations" },
-                ].map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-xl border border-white/15 bg-white/5 p-6 text-center"
-                  >
-                    <h3 className="text-3xl md:text-4xl font-bold text-[#39C3B8]">
-                      {item.value}
-                    </h3>
-                    <p className="mt-2 text-sm text-gray-200">
-                      {item.label}
-                    </p>
-                  </div>
-                ))}
+              <h3 className="mt-9 text-3xl font-bold leading-tight text-white md:text-4xl">
+                Driven by
+                <span className="block text-[#8CC63E]">Integrity.</span>
+                <span className="block text-[#8CC63E]">Commitment.</span>
+                <span className="block text-[#8CC63E]">Intelligence.</span>
+              </h3>
+
+              <p className="mt-7 leading-8 text-gray-300">
+                We bring together professional knowledge,
+                practical experience and a collaborative
+                approach to support business requirements.
+              </p>
+
+              <div className="mt-10 border-t border-white/15 pt-7">
+                <p className="text-sm font-bold uppercase tracking-widest text-[#A9D66C]">
+                  Factpro India Private Limited
+                </p>
+                <p className="mt-2 text-sm text-gray-400">
+                  Your Professional Business Services Partner
+                </p>
               </div>
             </div>
           </div>
+
         </div>
       </section>
 
-      {/* Contact CTA */}
-      <section className="bg-[#F4F7FA] py-16 md:py-20">
-        <div className="max-w-4xl mx-auto px-5 text-center">
-          <div className="mx-auto h-14 w-14 flex items-center justify-center rounded-full bg-[#DDF4F1] text-[#159D98] text-2xl">
+      {/* CONTACT CTA */}
+      <section className="px-5 py-20 md:py-24">
+        <div className="mx-auto max-w-5xl text-center">
+
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EFF6E5] text-2xl text-[#75AC30]">
             <FaHandshake />
           </div>
 
-          <h2 className="mt-6 text-3xl md:text-4xl font-bold text-[#102F59]">
-            Let’s Discuss Your Professional Requirements
+          <span className="mt-7 block text-sm font-bold uppercase tracking-[0.2em] text-[#75AC30]">
+            Let's Work Together
+          </span>
+
+          <h2 className="mt-5 text-3xl font-bold text-[#102F59] md:text-5xl">
+            Let's Build a Stronger
+            <span className="block text-[#75AC30]">
+              Business Together.
+            </span>
           </h2>
 
-          <p className="mt-5 text-gray-600 leading-7">
-            Connect with CSC & ASSOCIATES for professional assistance
-            across audit, taxation, risk advisory and global business
-            management.
+          <p className="mx-auto mt-6 max-w-2xl leading-8 text-gray-600">
+            Connect with Factpro to discuss your accounting,
+            taxation, corporate consulting and business
+            advisory requirements.
           </p>
 
-          <NavLink
+          <Link
             to="/contact"
-            className="mt-8 inline-flex items-center gap-3 rounded-md bg-[#102F59] px-8 py-4 font-semibold text-white hover:bg-[#087E83] transition"
+            className="mt-9 inline-flex items-center gap-3 rounded-lg bg-[#102F59] px-8 py-4 font-bold text-white transition hover:bg-[#75AC30]"
           >
             Contact Our Team
             <FaArrowRight />
-          </NavLink>
+          </Link>
+
         </div>
       </section>
 
-      {/* Brand Tagline */}
-      <section className="bg-white py-8 border-t border-gray-100">
-        <div className="max-w-7xl mx-auto px-5 text-center">
-          <p className="text-sm md:text-base font-semibold tracking-wide text-[#102F59]">
-            Success Through Efficiency – Efficiency Through Expertise.
+      {/* BRAND FOOTER STRIP */}
+      <section className="border-t border-gray-100 bg-[#F8FAFB] px-5 py-8">
+        <div className="mx-auto max-w-7xl text-center">
+          <p className="text-sm font-bold tracking-wide text-[#102F59]">
+            FACTPRO INDIA PRIVATE LIMITED
+          </p>
+
+          <p className="mt-2 text-xs tracking-widest text-gray-500">
+            INTEGRITY | COMMITMENT | INTELLIGENCE
           </p>
         </div>
       </section>
 
     </main>
   );
-};
-
-export default Services;
+}

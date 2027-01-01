@@ -1,3 +1,4 @@
+
 import React from "react";
 import {
   FaShieldAlt,
@@ -13,425 +14,544 @@ import {
 } from "react-icons/fa";
 
 const PrivacyPolicy = () => {
-  const lastUpdated = "28 December 2026";
+  const lastUpdated = "30 December 2026";
+
+  const sections = [
+    {
+      title: "1. Introduction",
+      icon: <FaFileAlt />,
+      content: (
+        <>
+          <p>
+            Factpro India Private Limited ("Factpro", "we", "our" or "us")
+            is a professional business services organisation providing
+            accounting, management reporting, management consulting and
+            Virtual CFO services.
+          </p>
+          <p>
+            This Privacy Policy explains how we collect, use, process,
+            store and protect personal and business information when
+            you visit our website, contact us or engage with our
+            professional services.
+          </p>
+          <p>
+            By accessing our website or sharing information with us,
+            you acknowledge that you have read this Privacy Policy.
+            Information will be processed in accordance with applicable
+            laws and the purposes described in this policy.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "2. Information We Collect",
+      icon: <FaDatabase />,
+      content: (
+        <>
+          <p>
+            Depending on your interaction with Factpro, we may collect
+            the following categories of information:
+          </p>
+          <ul>
+            <li>
+              <strong>Personal Information:</strong> Name, email address,
+              phone number, business or residential address and other
+              contact details.
+            </li>
+            <li>
+              <strong>Business Information:</strong> Company name,
+              business registration details, organisational information
+              and details relevant to professional engagements.
+            </li>
+            <li>
+              <strong>Financial and Accounting Information:</strong>
+              Financial statements, accounting records, invoices,
+              transaction details, tax-related records and supporting
+              documents provided for professional services.
+            </li>
+            <li>
+              <strong>Technical Information:</strong> IP address,
+              browser type, device information, operating system,
+              website usage data and access logs, where collected.
+            </li>
+            <li>
+              <strong>Communication Information:</strong> Information
+              shared through contact forms, emails, telephone calls,
+              meetings and other communications.
+            </li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      title: "3. How We Use Your Information",
+      icon: <FaUserShield />,
+      content: (
+        <>
+          <p>
+            Information collected by Factpro may be used for legitimate
+            business and professional purposes, including:
+          </p>
+          <ul>
+            <li>Providing accounting and bookkeeping services.</li>
+            <li>Delivering management reporting and Virtual CFO services.</li>
+            <li>Providing business consulting and advisory services.</li>
+            <li>Supporting taxation, secretarial and compliance-related engagements.</li>
+            <li>Providing HR advisory and payroll management services.</li>
+            <li>Responding to enquiries and client communications.</li>
+            <li>Preparing reports, financial statements and professional documents.</li>
+            <li>Maintaining business records and improving our services.</li>
+            <li>Meeting applicable legal, regulatory and professional obligations.</li>
+            <li>Protecting our business, website and users against fraud or misuse.</li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      title: "4. Data Security and Confidentiality",
+      icon: <FaLock />,
+      content: (
+        <>
+          <p>
+            Factpro takes reasonable technical, organisational and
+            administrative measures to protect personal, financial
+            and business information against unauthorised access,
+            alteration, disclosure, loss or destruction.
+          </p>
+          <p>
+            Access to confidential client information is intended to
+            be limited to authorised personnel and professional
+            representatives who require the information for legitimate
+            business purposes.
+          </p>
+          <p>
+            However, no electronic transmission or storage system can
+            be guaranteed to be completely secure. We therefore cannot
+            guarantee absolute security of information transmitted
+            through the internet.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "5. Sharing and Disclosure of Information",
+      icon: <FaUserShield />,
+      content: (
+        <>
+          <p>
+            Factpro does not sell or rent personal information to
+            third parties. Information may be disclosed in limited
+            circumstances, such as:
+          </p>
+          <ul>
+            <li>To authorised employees and professional representatives.</li>
+            <li>To service providers supporting our business operations.</li>
+            <li>To government authorities or regulators where legally required.</li>
+            <li>To legal, professional or other advisers where necessary.</li>
+            <li>Where disclosure is authorised by the individual or permitted by law.</li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      title: "6. Cookies and Website Technologies",
+      icon: <FaCookieBite />,
+      content: (
+        <>
+          <p>
+            Our website may use cookies and similar technologies to
+            support website functionality, understand visitor activity
+            and improve the browsing experience.
+          </p>
+          <p>
+            You can manage or disable cookies through your browser
+            settings. Disabling certain cookies may affect some
+            website functionalities.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "7. Third-Party Websites",
+      icon: <FaGlobe />,
+      content: (
+        <>
+          <p>
+            Our website may contain links to third-party websites
+            or platforms for additional information or convenience.
+            These websites operate independently and maintain their
+            own privacy policies.
+          </p>
+          <p>
+            Factpro does not control the privacy practices or content
+            of third-party websites. Visitors are encouraged to review
+            the privacy policies of those websites before sharing
+            personal information.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "8. Data Retention",
+      icon: <FaDatabase />,
+      content: (
+        <>
+          <p>
+            We retain personal and business information for as long
+            as reasonably necessary to fulfil the purposes for which
+            it was collected, provide professional services, meet
+            applicable legal and regulatory obligations, maintain
+            required business records and resolve disputes.
+          </p>
+          <p>
+            The retention period may vary depending on the nature
+            of the information and the applicable requirements.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "9. Your Privacy Rights",
+      icon: <FaUserShield />,
+      content: (
+        <>
+          <p>
+            Subject to applicable laws, you may have the right to:
+          </p>
+          <ul>
+            <li>Request access to your personal information.</li>
+            <li>Request correction of inaccurate or incomplete information.</li>
+            <li>Request deletion of information where legally permissible.</li>
+            <li>Withdraw consent where processing is based on consent.</li>
+            <li>Raise questions or concerns about the handling of your information.</li>
+          </ul>
+          <p>
+            Certain information may need to be retained to comply
+            with statutory, regulatory or professional obligations.
+          </p>
+        </>
+      ),
+    },
+    {
+      title: "10. Children's Privacy",
+      icon: <FaShieldAlt />,
+      content: (
+        <p>
+          Our website and professional services are primarily intended
+          for businesses, organisations and individuals seeking
+          professional business and financial services. We do not
+          knowingly collect personal information from children in
+          violation of applicable laws.
+        </p>
+      ),
+    },
+    {
+      title: "11. Changes to This Privacy Policy",
+      icon: <FaFileAlt />,
+      content: (
+        <>
+          <p>
+            Factpro may update or modify this Privacy Policy from
+            time to time to reflect changes in our business practices,
+            website functionality, technology or applicable legal
+            and regulatory requirements.
+          </p>
+          <p>
+            Any updated version will be published on this page
+            together with a revised "Last Updated" date. We encourage
+            visitors to review this page periodically.
+          </p>
+        </>
+      ),
+    },
+  ];
 
   return (
-    <div className="bg-gray-50 min-h-screen">
+    <div className="min-h-screen bg-[#F7F9F5]">
 
       {/* Hero Section */}
-      <section className="bg-[#102F59] text-white py-20 px-6">
-        <div className="max-w-5xl mx-auto text-center">
+      <section className="relative overflow-hidden bg-[#EAF2E2] px-6 py-20 md:py-24">
 
-          <div className="flex justify-center mb-6">
-            <div className="bg-[#28B6B4]/15 p-5 rounded-full">
-              <FaShieldAlt className="text-[#28B6B4] text-4xl" />
+        <div className="absolute -top-24 -right-20 w-80 h-80 bg-[#91C83E]/10 rounded-full blur-3xl" />
+        <div className="absolute -bottom-32 -left-20 w-80 h-80 bg-[#172D45]/5 rounded-full blur-3xl" />
+
+        <div className="relative max-w-5xl mx-auto text-center">
+
+          <div className="flex justify-center mb-7">
+            <div className="w-20 h-20 rounded-2xl bg-white shadow-sm flex items-center justify-center border border-[#DDE9D2]">
+              <FaShieldAlt className="text-[#719B36] text-4xl" />
             </div>
           </div>
 
-          <p className="text-[#28B6B4] uppercase tracking-[4px] text-sm font-semibold mb-4">
-            CSC & Associates
+          <p className="text-[#719B36] uppercase tracking-[4px] text-xs md:text-sm font-bold mb-4">
+            FACTPRO INDIA PRIVATE LIMITED
           </p>
 
-          <h1 className="text-4xl md:text-5xl font-bold mb-5">
+          <h1 className="text-4xl md:text-6xl font-bold text-[#172D45] mb-6">
             Privacy Policy
           </h1>
 
-          <p className="text-gray-300 text-base md:text-lg max-w-3xl mx-auto leading-8">
-            Your privacy and the protection of your personal information
-            are important to us. This Privacy Policy explains how CSC &
-            Associates collects, uses, stores and protects your information.
+          <p className="text-gray-600 text-base md:text-lg max-w-3xl mx-auto leading-8">
+            Your privacy matters to us. Learn how Factpro collects,
+            uses and safeguards your personal and business information
+            when you interact with our website and services.
           </p>
 
-          <p className="mt-7 text-sm text-gray-400">
+          <div className="mt-8 inline-flex items-center gap-2 bg-white border border-[#DDE9D2] rounded-full px-5 py-2.5 text-sm text-gray-600 shadow-sm">
+            <FaLock className="text-[#719B36]" />
             Last Updated: {lastUpdated}
-          </p>
+          </div>
 
         </div>
       </section>
 
-      {/* Main Content */}
-      <section className="max-w-5xl mx-auto px-6 py-16">
+      {/* Introduction Note */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-6 pt-12">
 
-        {/* Introduction */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+        <div className="bg-white rounded-2xl border border-[#E7EDE2] p-6 md:p-8 shadow-sm">
 
-          <div className="flex items-center gap-3 mb-5">
-            <FaFileAlt className="text-[#28B6B4] text-2xl" />
-            <h2 className="text-2xl font-bold text-[#102F59]">
-              1. Introduction
+          <div className="flex items-center gap-3 mb-4">
+            <div className="w-11 h-11 rounded-xl bg-[#EAF2E2] flex items-center justify-center">
+              <FaShieldAlt className="text-[#719B36] text-xl" />
+            </div>
+
+            <h2 className="text-xl md:text-2xl font-bold text-[#172D45]">
+              Your Information. Our Responsibility.
             </h2>
           </div>
 
-          <p className="text-gray-600 leading-8">
-            CSC & Associates ("we", "our", "us" or "the Firm") is a
-            professional Chartered Accountancy firm providing Audit &
-            Assurance, Tax Advisory, Risk Advisory and Global Business
-            Management services.
-          </p>
-
-          <p className="text-gray-600 leading-8 mt-4">
-            This Privacy Policy describes our practices regarding the
-            collection, use, processing, disclosure and protection of
-            personal information when you visit our website,
-            communicate with us, or use our professional services.
-          </p>
-
-          <p className="text-gray-600 leading-8 mt-4">
-            By accessing our website or engaging with our services,
-            you acknowledge that you have read this Privacy Policy.
+          <p className="text-gray-600 leading-8 text-sm md:text-base">
+            We value the trust placed in us by our clients, business
+            associates and website visitors. This policy outlines
+            our approach to handling information responsibly and
+            maintaining confidentiality in our professional
+            engagements.
           </p>
 
         </div>
 
-        {/* Information Collection */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+      </section>
 
-          <div className="flex items-center gap-3 mb-5">
-            <FaDatabase className="text-[#28B6B4] text-2xl" />
-            <h2 className="text-2xl font-bold text-[#102F59]">
-              2. Information We Collect
-            </h2>
-          </div>
+      {/* Policy Sections */}
+      <section className="max-w-5xl mx-auto px-5 sm:px-6 py-10">
 
-          <p className="text-gray-600 leading-8 mb-5">
-            We may collect the following categories of information
-            depending on your interaction with our firm:
-          </p>
+        <div className="space-y-6">
 
-          <ul className="space-y-4 text-gray-600 leading-7 list-disc pl-6">
+          {sections.map((section, index) => (
+            <article
+              key={index}
+              className="bg-white rounded-2xl border border-[#E7EDE2] p-6 md:p-9 shadow-sm hover:shadow-md transition-shadow duration-300"
+            >
 
-            <li>
-              <strong className="text-[#102F59]">
-                Personal Information:
-              </strong>
-              Name, email address, phone number, residential or business
-              address and other contact details.
-            </li>
+              <div className="flex items-start gap-4 mb-5">
 
-            <li>
-              <strong className="text-[#102F59]">
-                Business Information:
-              </strong>
-              Company name, business registration details, organisational
-              information and other details required to provide professional
-              services.
-            </li>
+                <div className="w-11 h-11 rounded-xl bg-[#EAF2E2] flex items-center justify-center shrink-0">
+                  <span className="text-[#719B36] text-lg">
+                    {section.icon}
+                  </span>
+                </div>
 
-            <li>
-              <strong className="text-[#102F59]">
-                Financial and Tax Information:
-              </strong>
-              Financial statements, tax records, accounting information,
-              invoices, transaction details and supporting documents
-              voluntarily provided for professional engagements.
-            </li>
+                <h2 className="text-xl md:text-2xl font-bold text-[#172D45] pt-1.5">
+                  {section.title}
+                </h2>
 
-            <li>
-              <strong className="text-[#102F59]">
-                Technical Information:
-              </strong>
-              IP address, browser type, device information, operating
-              system, website usage information and access logs.
-            </li>
+              </div>
 
-            <li>
-              <strong className="text-[#102F59]">
-                Communication Information:
-              </strong>
-              Information shared through contact forms, emails, telephone
-              calls, meetings and other communications.
-            </li>
+              <div className="policy-content text-sm md:text-base text-gray-600 leading-8 space-y-4">
+                {section.content}
+              </div>
 
-          </ul>
+            </article>
+          ))}
 
         </div>
 
-        {/* Use of Information */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+        {/* Contact Section */}
+        <div className="mt-10 bg-[#172D45] rounded-2xl p-7 md:p-10 text-white shadow-lg overflow-hidden relative">
 
-          <div className="flex items-center gap-3 mb-5">
-            <FaUserShield className="text-[#28B6B4] text-2xl" />
-            <h2 className="text-2xl font-bold text-[#102F59]">
-              3. How We Use Your Information
-            </h2>
-          </div>
+          <div className="absolute -right-20 -top-20 w-64 h-64 bg-[#91C83E]/10 rounded-full" />
 
-          <p className="text-gray-600 leading-8 mb-5">
-            The information collected may be used for the following
-            legitimate business and professional purposes:
-          </p>
+          <div className="relative">
 
-          <ul className="space-y-3 text-gray-600 leading-7 list-disc pl-6">
-            <li>To provide Audit & Assurance and accounting services.</li>
-            <li>To deliver tax advisory and compliance services.</li>
-            <li>To provide risk advisory and business management solutions.</li>
-            <li>To respond to enquiries, requests and client communications.</li>
-            <li>To prepare reports, financial statements and professional documents.</li>
-            <li>To comply with applicable laws, regulations and professional obligations.</li>
-            <li>To maintain internal records and improve our website and services.</li>
-            <li>To protect against fraud, misuse and unauthorised activities.</li>
-          </ul>
+            <div className="flex items-center gap-4 mb-5">
 
-        </div>
+              <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+                <FaEnvelope className="text-[#91C83E] text-xl" />
+              </div>
 
-        {/* Data Protection */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+              <h2 className="text-2xl md:text-3xl font-bold">
+                12. Contact Us
+              </h2>
 
-          <div className="flex items-center gap-3 mb-5">
-            <FaLock className="text-[#28B6B4] text-2xl" />
-            <h2 className="text-2xl font-bold text-[#102F59]">
-              4. Data Security and Confidentiality
-            </h2>
-          </div>
+            </div>
 
-          <p className="text-gray-600 leading-8">
-            We take reasonable technical, organisational and administrative
-            measures to protect personal and confidential information
-            against unauthorised access, alteration, disclosure, loss
-            or destruction.
-          </p>
+            <p className="text-gray-300 leading-8 mb-8 max-w-3xl text-sm md:text-base">
+              If you have any questions, concerns or requests regarding
+              this Privacy Policy or the handling of your personal
+              information, you can contact Factpro using the details below.
+            </p>
 
-          <p className="text-gray-600 leading-8 mt-4">
-            Access to client information is restricted to authorised
-            personnel and professional representatives who require
-            such information for legitimate business purposes.
-          </p>
+            <div className="grid md:grid-cols-2 gap-7">
 
-          <p className="text-gray-600 leading-8 mt-4">
-            However, no electronic transmission or storage system can
-            be guaranteed to be completely secure. Accordingly, while
-            we take reasonable precautions, we cannot guarantee
-            absolute security.
-          </p>
+              {/* Address */}
+              <div className="flex gap-4 items-start">
 
-        </div>
+                <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <FaMapMarkerAlt className="text-[#91C83E]" />
+                </div>
 
-        {/* Sharing Information */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+                <div>
+                  <h3 className="font-semibold mb-2 text-white">
+                    Registered / Office Address
+                  </h3>
 
-          <h2 className="text-2xl font-bold text-[#102F59] mb-5">
-            5. Sharing and Disclosure of Information
-          </h2>
+                  <p className="text-sm text-gray-300 leading-7">
+                    P. No: 46, 1-10-68/8,
+                    F. No: 102, Alamelu Heights,
+                    St. No: 3, Chikoti Gardens,
+                    Begumpet, Hyderabad – 500016.
+                  </p>
+                </div>
 
-          <p className="text-gray-600 leading-8 mb-4">
-            We do not sell or rent personal information to third parties.
-            We may disclose information in limited circumstances, including:
-          </p>
+              </div>
 
-          <ul className="space-y-3 text-gray-600 leading-7 list-disc pl-6">
-            <li>To employees and authorised professional representatives.</li>
-            <li>To external service providers assisting with our business operations.</li>
-            <li>To government authorities, regulators and statutory bodies where legally required.</li>
-            <li>To professional advisers, auditors or legal representatives where necessary.</li>
-            <li>Where disclosure is authorised by the individual or otherwise permitted by applicable law.</li>
-          </ul>
+              {/* Phone */}
+              <div className="flex gap-4 items-start">
 
-        </div>
+                <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <FaPhoneAlt className="text-[#91C83E]" />
+                </div>
 
-        {/* Cookies */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+                <div>
+                  <h3 className="font-semibold mb-2 text-white">
+                    Phone
+                  </h3>
 
-          <div className="flex items-center gap-3 mb-5">
-            <FaCookieBite className="text-[#28B6B4] text-2xl" />
-            <h2 className="text-2xl font-bold text-[#102F59]">
-              6. Cookies and Website Technologies
-            </h2>
-          </div>
+                  <a
+                    href="tel:04040064798"
+                    className="text-sm text-gray-300 hover:text-[#91C83E] transition"
+                  >
+                    040-4006 4798
+                  </a>
+                </div>
 
-          <p className="text-gray-600 leading-8">
-            Our website may use cookies and similar technologies to
-            improve website functionality, understand visitor behaviour
-            and enhance the browsing experience.
-          </p>
+              </div>
 
-          <p className="text-gray-600 leading-8 mt-4">
-            You may manage or disable cookies through your browser
-            settings. Please note that disabling certain cookies may
-            affect some website functionalities.
-          </p>
+              {/* Email */}
+              <div className="flex gap-4 items-start">
 
-        </div>
+                <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <FaEnvelope className="text-[#91C83E]" />
+                </div>
 
-        {/* Third Party Links */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+                <div>
+                  <h3 className="font-semibold mb-2 text-white">
+                    Email Address
+                  </h3>
 
-          <h2 className="text-2xl font-bold text-[#102F59] mb-5">
-            7. Third-Party Websites
-          </h2>
+                  <a
+                    href="mailto:info@factpro.in"
+                    className="text-sm text-gray-300 hover:text-[#91C83E] transition break-all"
+                  >
+                    info@factpro.in
+                  </a>
+                </div>
 
-          <p className="text-gray-600 leading-8">
-            Our website may contain links to external websites or
-            third-party platforms. These websites operate independently
-            and have their own privacy policies and practices.
-          </p>
+              </div>
 
-          <p className="text-gray-600 leading-8 mt-4">
-            CSC & Associates is not responsible for the privacy practices,
-            content or security of third-party websites. We encourage
-            visitors to review their respective privacy policies.
-          </p>
+              {/* Website */}
+              <div className="flex gap-4 items-start">
 
-        </div>
+                <div className="w-11 h-11 rounded-xl bg-white/10 flex items-center justify-center shrink-0">
+                  <FaGlobe className="text-[#91C83E]" />
+                </div>
 
-        {/* Retention */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+                <div>
+                  <h3 className="font-semibold mb-2 text-white">
+                    Website
+                  </h3>
 
-          <h2 className="text-2xl font-bold text-[#102F59] mb-5">
-            8. Data Retention
-          </h2>
+                  <a
+                    href="https://www.factpro.in"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-gray-300 hover:text-[#91C83E] transition"
+                  >
+                    www.factpro.in
+                  </a>
+                </div>
 
-          <p className="text-gray-600 leading-8">
-            We retain personal and professional information only for
-            as long as necessary to fulfil the purposes for which it
-            was collected, comply with legal and regulatory obligations,
-            meet professional record-keeping requirements and resolve
-            disputes.
-          </p>
+              </div>
 
-        </div>
+            </div>
 
-        {/* User Rights */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
+            <div className="border-t border-white/15 mt-9 pt-6">
 
-          <div className="flex items-center gap-3 mb-5">
-            <FaUserShield className="text-[#28B6B4] text-2xl" />
-            <h2 className="text-2xl font-bold text-[#102F59]">
-              9. Your Privacy Rights
-            </h2>
-          </div>
-
-          <p className="text-gray-600 leading-8 mb-4">
-            Subject to applicable laws, you may have the right to:
-          </p>
-
-          <ul className="space-y-3 text-gray-600 leading-7 list-disc pl-6">
-            <li>Request access to your personal information.</li>
-            <li>Request correction or updating of inaccurate information.</li>
-            <li>Request erasure of personal information where legally permissible.</li>
-            <li>Withdraw consent where processing is based on consent.</li>
-            <li>Raise concerns or grievances regarding the handling of your information.</li>
-          </ul>
-
-          <p className="text-gray-600 leading-8 mt-4">
-            Certain information may need to be retained to satisfy
-            statutory, regulatory or professional obligations.
-          </p>
-
-        </div>
-
-        {/* Children's Privacy */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
-
-          <h2 className="text-2xl font-bold text-[#102F59] mb-5">
-            10. Children's Privacy
-          </h2>
-
-          <p className="text-gray-600 leading-8">
-            Our website and professional services are primarily intended
-            for businesses, organisations and individuals seeking
-            professional financial and advisory services. We do not
-            knowingly collect personal information from children
-            in violation of applicable laws.
-          </p>
-
-        </div>
-
-        {/* Changes */}
-        <div className="bg-white rounded-2xl shadow-sm p-7 md:p-10 mb-8 border border-gray-100">
-
-          <h2 className="text-2xl font-bold text-[#102F59] mb-5">
-            11. Changes to This Privacy Policy
-          </h2>
-
-          <p className="text-gray-600 leading-8">
-            We reserve the right to update or modify this Privacy Policy
-            from time to time to reflect changes in our business
-            practices, technology, legal requirements or regulatory
-            obligations.
-          </p>
-
-          <p className="text-gray-600 leading-8 mt-4">
-            Any updated version will be published on this page with
-            a revised "Last Updated" date. We encourage visitors to
-            review this page periodically.
-          </p>
-
-        </div>
-
-        {/* Contact Information */}
-        <div className="bg-[#102F59] rounded-2xl shadow-lg p-8 md:p-10 text-white">
-
-          <div className="flex items-center gap-3 mb-5">
-            <FaEnvelope className="text-[#28B6B4] text-2xl" />
-            <h2 className="text-2xl font-bold">
-              12. Contact Us
-            </h2>
-          </div>
-
-          <p className="text-gray-300 leading-8 mb-7">
-            If you have any questions, concerns or requests regarding
-            this Privacy Policy or the handling of your personal
-            information, please contact us using the details below.
-          </p>
-
-          <div className="space-y-5 text-sm">
-
-            <div className="flex gap-3 items-start">
-              <FaMapMarkerAlt className="text-[#28B6B4] mt-1 shrink-0" />
-              <p className="text-gray-300 leading-7">
-                P. No. 46, 1-10-68/8, 102, Alamelu Heights,
-                Chikoti Gardens, St. No. 3, Begumpet,
-                Hyderabad, Telangana, India.
+              <p className="text-sm font-bold text-[#91C83E]">
+                FACTPRO INDIA PRIVATE LIMITED
               </p>
+
+              <p className="text-sm text-gray-400 mt-2">
+                Driven by Integrity | Commitment | Intelligence
+              </p>
+
             </div>
 
-            <div className="flex gap-3 items-center">
-              <FaPhoneAlt className="text-[#28B6B4] shrink-0" />
-              <a
-                href="tel:+919849641567"
-                className="text-gray-300 hover:text-[#28B6B4] transition"
-              >
-                +91 9849641567
-              </a>
-            </div>
-
-            <div className="flex gap-3 items-center">
-              <FaEnvelope className="text-[#28B6B4] shrink-0" />
-              <a
-                href="mailto:kishore.c@cscassociates.in"
-                className="text-gray-300 hover:text-[#28B6B4] transition break-all"
-              >
-                kishore.c@cscassociates.in
-              </a>
-            </div>
-
-            <div className="flex gap-3 items-center">
-              <FaGlobe className="text-[#28B6B4] shrink-0" />
-              <a
-                href="https://www.cscassociates.in"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-[#28B6B4] transition"
-              >
-                www.cscassociates.in
-              </a>
-            </div>
-
-          </div>
-
-          <div className="border-t border-white/20 mt-8 pt-6">
-            <p className="text-sm text-gray-400">
-              CSC & Associates
-            </p>
-
-            <p className="text-sm text-[#28B6B4] mt-2 font-semibold">
-              Success Through Efficiency – Efficiency Through Expertise.
-            </p>
           </div>
 
         </div>
 
       </section>
+
+      {/* Bottom Note */}
+      <section className="border-t border-[#E3EADF] bg-white">
+
+        <div className="max-w-5xl mx-auto px-6 py-7 text-center">
+
+          <p className="text-sm text-gray-500 leading-7">
+            © {new Date().getFullYear()} Factpro India Private Limited.
+            All Rights Reserved.
+          </p>
+
+          <p className="text-xs text-gray-400 mt-2">
+            Your trust and confidentiality remain important to us.
+          </p>
+
+        </div>
+
+      </section>
+
+      {/* Content Styling */}
+      <style>{`
+        .policy-content ul {
+          list-style: none;
+          padding-left: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .policy-content ul li {
+          position: relative;
+          padding-left: 24px;
+        }
+
+        .policy-content ul li::before {
+          content: "";
+          position: absolute;
+          left: 2px;
+          top: 12px;
+          width: 7px;
+          height: 7px;
+          border-radius: 50%;
+          background: #91C83E;
+        }
+
+        .policy-content strong {
+          color: #172D45;
+          font-weight: 600;
+        }
+      `}</style>
 
     </div>
   );

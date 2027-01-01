@@ -1,188 +1,273 @@
 
 import React from "react";
 import {
-  FaCheckCircle,
-  FaAward,
-  FaUsers,
-  FaChartLine,
   FaArrowRight,
+  FaCheck,
+  FaChartLine,
+  FaHandshake,
+  FaLightbulb,
+  FaShieldAlt,
 } from "react-icons/fa";
 import { NavLink } from "react-router-dom";
 
 const Aboutus = () => {
   const expertise = [
-    "Audit & Assurance",
-    "Tax Advisory",
-    "Risk Advisory",
-    "Global Business Management",
-    "Corporate Financial Advisory",
-    "Accounting & Compliance",
+    "Corporate Consulting",
+    "Bookkeeping & Outsourcing",
+    "Business Advisory",
+    "Domestic & International Taxation",
+    "Secretarial Services",
+    "HR & Payroll Management",
   ];
 
   const highlights = [
     {
-      icon: FaAward,
-      number: "40+",
-      title: "Years of Experience",
-    },
-    {
-      icon: FaUsers,
-      number: "40",
-      title: "Team Members",
-    },
-    {
       icon: FaChartLine,
-      number: "1978",
-      title: "Professional Journey Since",
+      number: "06",
+      title: "Core Service Areas",
+      description: "Comprehensive business solutions",
+    },
+    {
+      icon: FaHandshake,
+      number: "360°",
+      title: "Business Perspective",
+      description: "A holistic approach to business needs",
+    },
+    {
+      icon: FaShieldAlt,
+      number: "100%",
+      title: "Commitment",
+      description: "Integrity and transparency in our approach",
     },
   ];
 
   return (
-    <section className="w-full bg-white py-16 sm:py-20 lg:py-24 overflow-hidden">
+    <section className="w-full bg-white py-20 sm:py-24 lg:py-28 overflow-hidden">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-14">
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        {/* Main About Section */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
 
-          {/* Left Side - Company Image */}
-          <div className="w-full relative">
+          {/* Left Image Section */}
+          <div className="relative">
 
-            <div className="overflow-hidden rounded-2xl shadow-xl">
+            <div className="relative overflow-hidden bg-gray-100">
+
               <img
                 src="/Burgos-Office.png"
-                alt="CSC & Associates Chartered Accountants"
-                className="w-full h-[300px] sm:h-[400px] lg:h-[520px] object-cover"
+                alt="Factpro India Private Limited - Professional Business Consulting"
+                className="w-full h-[380px] sm:h-[480px] lg:h-[590px] object-cover"
               />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#142B43]/30 to-transparent"></div>
+
             </div>
 
-            {/* Experience Badge */}
-            <div className="absolute -bottom-5 right-4 sm:right-8 bg-[#123B70] text-white rounded-xl px-6 py-5 shadow-xl">
-              <div className="text-3xl sm:text-4xl font-bold text-[#28B6B4]">
-                40+
-              </div>
+            {/* Floating Brand Card */}
+            <div className="absolute -bottom-8 right-0 sm:-right-5 bg-[#142B43] text-white p-6 sm:p-8 max-w-[260px] shadow-xl">
 
-              <p className="text-sm font-medium mt-1">
-                Years of Excellence
+              <p className="text-[#91C83E] text-xs font-bold uppercase tracking-[2px] mb-3">
+                Our Philosophy
               </p>
+
+              <h3 className="text-xl sm:text-2xl font-bold leading-snug">
+                Driven by
+                <span className="block text-[#91C83E] mt-1">
+                  Integrity.
+                </span>
+                Commitment.
+                <span className="block">Intelligence.</span>
+              </h3>
+
             </div>
+
+            {/* Decorative Element */}
+            <div className="absolute -top-5 -left-5 w-24 h-24 border-t-[5px] border-l-[5px] border-[#91C83E] -z-0"></div>
 
           </div>
 
-          {/* Right Side - Company Overview */}
-          <div className="w-full">
+          {/* Right Content */}
+          <div className="pt-4 lg:pt-0">
 
-            <p className="text-sm sm:text-base font-bold text-[#07969A] uppercase tracking-widest mb-3">
-              About CSC & Associates
-            </p>
+            {/* Section Label */}
+            <div className="flex items-center gap-3 mb-6">
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#123B70] leading-tight mb-6">
-              Building Trust Through
-              <span className="block text-[#07969A] mt-2">
-                Professional Excellence
+              <span className="w-10 h-[2px] bg-[#91C83E]"></span>
+
+              <p className="text-[#79AD31] text-xs sm:text-sm font-bold uppercase tracking-[2.5px]">
+                About Factpro
+              </p>
+
+            </div>
+
+            {/* Heading */}
+            <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-bold text-[#142B43] leading-[1.18] tracking-tight mb-7">
+
+              Empowering Businesses Through
+
+              <span className="block text-[#86B83B] mt-2">
+                Financial Expertise.
               </span>
+
             </h2>
 
+            {/* Description */}
             <p className="text-gray-600 text-base sm:text-lg leading-8 mb-5">
-              CSC & Associates is a professional Chartered Accountancy
-              firm established by CA C. Seshacharyulu, who has been
-              in professional practice since 1978. With decades of
-              experience in auditing, taxation and financial advisory,
-              the firm has built a strong foundation of professional
-              expertise and client relationships.
+              Factpro India Private Limited is a business services
+              entity providing comprehensive solutions in accounting,
+              management reporting, management consulting and
+              Virtual CFO services.
             </p>
 
-            <p className="text-gray-600 text-base sm:text-lg leading-8 mb-7">
-              Under second-generation leadership led by Kishore C.,
-              the firm combines its extensive professional experience
-              with modern accounting practices, international financial
-              reporting standards and technological developments to
-              provide comprehensive business and financial solutions.
+            <p className="text-gray-600 text-base leading-8 mb-8">
+              Formed by a group of professionals with relevant
+              experience in accounting, consulting and advisory
+              services, Factpro focuses on understanding business
+              requirements and delivering practical, value-added
+              solutions.
             </p>
 
-            {/* Expertise */}
-            <div>
+            <p className="text-gray-600 text-base leading-8 mb-9">
+              Our approach combines professional expertise,
+              technology, innovation and transparency to help
+              clients improve business processes and achieve
+              their objectives.
+            </p>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-[#123B70] mb-5">
-                Our Professional Expertise
-              </h3>
+            {/* Expertise Heading */}
+            <h3 className="text-lg sm:text-xl font-bold text-[#142B43] mb-5">
+              Our Areas of Expertise
+            </h3>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Expertise Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4">
 
-                {expertise.map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-3 bg-[#F5F8FC] border border-gray-100 rounded-lg px-4 py-3 hover:border-[#07969A] transition-all duration-300"
-                  >
-                    <FaCheckCircle className="text-[#07969A] shrink-0" />
+              {expertise.map((item) => (
+                <div
+                  key={item}
+                  className="flex items-start gap-3 group"
+                >
 
-                    <span className="text-sm sm:text-base font-medium text-[#123B70]">
-                      {item}
-                    </span>
-                  </div>
-                ))}
+                  <span className="w-5 h-5 mt-0.5 shrink-0 flex items-center justify-center bg-[#91C83E]/15 text-[#78A932] rounded-full">
+                    <FaCheck className="text-[10px]" />
+                  </span>
 
-              </div>
+                  <span className="text-sm sm:text-[15px] font-medium text-[#34465A] group-hover:text-[#83B83B] transition-colors duration-300">
+                    {item}
+                  </span>
+
+                </div>
+              ))}
 
             </div>
 
             {/* CTA */}
-            <NavLink
-              to="/about"
-              className="inline-flex items-center gap-3 mt-8 bg-[#123B70] hover:bg-[#07969A] text-white font-semibold px-7 py-3.5 rounded-lg transition-all duration-300"
-            >
-              Discover Our Firm
-              <FaArrowRight className="text-sm" />
-            </NavLink>
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+
+              <NavLink
+                to="/about"
+                className="group inline-flex items-center gap-4 bg-[#142B43] hover:bg-[#91C83E] text-white hover:text-[#142B43] px-7 py-4 text-sm font-bold transition-all duration-300"
+              >
+
+                Discover Factpro
+
+                <FaArrowRight className="text-xs group-hover:translate-x-1 transition-transform duration-300" />
+
+              </NavLink>
+
+              <span className="text-xs text-gray-500 font-medium tracking-wide">
+                Professional Business Solutions
+              </span>
+
+            </div>
 
           </div>
 
         </div>
 
         {/* Company Highlights */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-20 lg:mt-24">
+        <div className="mt-28 border-y border-gray-200">
 
-          {highlights.map((item, index) => {
-            const Icon = item.icon;
+          <div className="grid grid-cols-1 sm:grid-cols-3">
 
-            return (
-              <div
-                key={index}
-                className="bg-[#F5F8FC] rounded-2xl p-7 text-center border border-gray-100 hover:shadow-lg transition-all duration-300"
-              >
+            {highlights.map((item, index) => {
+              const Icon = item.icon;
 
-                <div className="w-14 h-14 mx-auto flex items-center justify-center bg-[#E5F4F4] text-[#07969A] rounded-xl text-2xl mb-4">
-                  <Icon />
+              return (
+                <div
+                  key={item.title}
+                  className={`group px-7 py-10 sm:py-12 hover:bg-[#F7F9F5] transition-colors duration-300 ${
+                    index !== 2
+                      ? "border-b sm:border-b-0 sm:border-r border-gray-200"
+                      : ""
+                  }`}
+                >
+
+                  <div className="flex items-center justify-between mb-7">
+
+                    <div className="w-12 h-12 flex items-center justify-center bg-[#91C83E]/15 text-[#82B437] text-xl group-hover:bg-[#91C83E] group-hover:text-white transition-all duration-300">
+                      <Icon />
+                    </div>
+
+                    <span className="text-4xl sm:text-5xl font-bold text-[#142B43] tracking-tight">
+                      {item.number}
+                    </span>
+
+                  </div>
+
+                  <h3 className="text-lg font-bold text-[#142B43] mb-2">
+                    {item.title}
+                  </h3>
+
+                  <p className="text-sm text-gray-500 leading-6">
+                    {item.description}
+                  </p>
+
                 </div>
+              );
+            })}
 
-                <h3 className="text-3xl font-bold text-[#123B70]">
-                  {item.number}
-                </h3>
-
-                <p className="text-gray-600 font-medium mt-2">
-                  {item.title}
-                </p>
-
-              </div>
-            );
-          })}
+          </div>
 
         </div>
 
-        {/* Bottom Tagline */}
-        <div className="mt-16 text-center max-w-3xl mx-auto">
+        {/* Bottom Philosophy Section */}
+        <div className="mt-24 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
-          <h3 className="text-2xl sm:text-3xl font-bold text-[#123B70]">
-            Success Through Efficiency
-          </h3>
+          <div>
 
-          <p className="text-lg text-[#07969A] font-semibold mt-2">
-            Efficiency Through Expertise.
-          </p>
+            <p className="text-[#83B83B] font-bold uppercase tracking-[2px] text-xs mb-4">
+              Our Commitment
+            </p>
 
-          <p className="text-gray-500 mt-4 leading-7">
-            Delivering professional excellence through experience,
-            integrity and a commitment to client success.
-          </p>
+            <h3 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#142B43] leading-tight">
+              Focused Expertise.
+              <span className="block text-[#86B83B] mt-2">
+                Meaningful Business Value.
+              </span>
+            </h3>
+
+          </div>
+
+          <div>
+
+            <p className="text-gray-600 text-base sm:text-lg leading-8">
+              We believe in building lasting client relationships
+              through independent thinking, collaborative working,
+              cost-effective solutions and a commitment to
+              professional excellence.
+            </p>
+
+            <NavLink
+              to="/contact"
+              className="inline-flex items-center gap-3 mt-7 text-[#142B43] font-bold text-sm border-b-2 border-[#91C83E] pb-2 hover:text-[#83B83B] transition-colors"
+            >
+              Start a Conversation
+              <FaArrowRight className="text-xs" />
+            </NavLink>
+
+          </div>
 
         </div>
 

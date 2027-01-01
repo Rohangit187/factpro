@@ -13,9 +13,6 @@ function Homepage() {
         <PharmaceuticalSolutions />
       <Footer />
 
-      <main>
-        {/* Homepage content goes here */}
-      </main>
     </div>
   );
 }
