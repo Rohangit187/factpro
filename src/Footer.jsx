@@ -73,15 +73,17 @@ const Footer = () => {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-10">
 
-          {/* Company Information */}
+          {/* Company Information - Text Branding */}
           <div>
 
-            <Link to="/" className="inline-block mb-6">
-              <img
-                src="/Logo1.jpg"
-                alt="Factpro India Private Limited"
-                className="w-[185px] h-auto object-contain"
-              />
+            <Link to="/" className="inline-flex flex-col mb-6">
+              <span className="text-3xl font-extrabold text-[#172D45] tracking-tight leading-none">
+                FACT<span className="text-[#91C83E]">PRO</span>
+              </span>
+
+              <span className="text-[10px] font-semibold tracking-[1.8px] uppercase text-gray-500 mt-2">
+                INDIA PRIVATE LIMITED
+              </span>
             </Link>
 
             <p className="text-sm leading-7 text-gray-600">
