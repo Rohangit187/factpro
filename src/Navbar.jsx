@@ -44,42 +44,28 @@ const Navbar = () => {
       </div>
 
       <nav className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
-
         <div className="flex h-[82px] items-center justify-between">
 
-          {/* Logo & Company Name */}
+          {/* Text-Based Company Branding - No Logo */}
           <NavLink
             to="/"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-3 shrink-0"
+            className="flex flex-col shrink-0"
           >
-            <div className="w-[58px] h-[58px] flex items-center justify-center">
-              <img
-                src="/Logo1.jpg"
-                alt="Factpro India Private Limited Logo"
-                className="w-full h-full object-contain"
-              />
-            </div>
+            <span className="text-2xl sm:text-[28px] font-extrabold text-[#172D45] tracking-tight leading-none">
+              FACT<span className="text-[#91C83E]">PRO</span>
+            </span>
 
-            <div className="flex flex-col">
-              <span className="text-xl sm:text-[23px] font-extrabold text-[#172D45] tracking-tight leading-none">
-                FACT<span className="text-[#91C83E]">PRO</span>
-              </span>
-
-              <span className="text-[9px] sm:text-[10px] font-semibold tracking-[1.5px] uppercase text-gray-500 mt-2">
-                INDIA PRIVATE LIMITED
-              </span>
-            </div>
+            <span className="text-[9px] sm:text-[10px] font-semibold tracking-[1.8px] uppercase text-gray-500 mt-2">
+              INDIA PRIVATE LIMITED
+            </span>
           </NavLink>
 
           {/* Desktop Navigation */}
           <ul className="hidden lg:flex items-center gap-9 xl:gap-11">
             {navLinks.map((item) => (
               <li key={item.name}>
-                <NavLink
-                  to={item.path}
-                  className={linkClass}
-                >
+                <NavLink to={item.path} className={linkClass}>
                   {item.name}
                 </NavLink>
               </li>
@@ -93,7 +79,6 @@ const Navbar = () => {
               className="group inline-flex items-center gap-3 bg-[#91C83E] hover:bg-[#172D45] text-[#172D45] hover:text-white text-[13px] font-bold px-6 py-[14px] transition-all duration-300"
             >
               Let's Talk
-
               <FaArrowRight className="text-xs transition-transform duration-300 group-hover:translate-x-1" />
             </NavLink>
           </div>
@@ -106,11 +91,7 @@ const Navbar = () => {
             aria-label={open ? "Close Menu" : "Open Menu"}
             aria-expanded={open}
           >
-            {open ? (
-              <FiX size={24} />
-            ) : (
-              <FiMenu size={24} />
-            )}
+            {open ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
 
         </div>
@@ -125,13 +106,9 @@ const Navbar = () => {
         }`}
       >
         <div className="px-6 py-6">
-
           <ul className="flex flex-col">
-            {navLinks.map((item, index) => (
-              <li
-                key={item.name}
-                className="border-b border-gray-100"
-              >
+            {navLinks.map((item) => (
+              <li key={item.name} className="border-b border-gray-100">
                 <NavLink
                   to={item.path}
                   onClick={() => setOpen(false)}
@@ -144,7 +121,6 @@ const Navbar = () => {
                   }
                 >
                   {item.name}
-
                   <FaArrowRight className="text-[10px] opacity-50" />
                 </NavLink>
               </li>
@@ -157,10 +133,8 @@ const Navbar = () => {
             className="mt-6 flex items-center justify-center gap-3 w-full bg-[#172D45] hover:bg-[#91C83E] hover:text-[#172D45] text-white font-semibold text-sm py-4 transition-all duration-300"
           >
             Let's Talk
-
             <FaArrowRight className="text-xs" />
           </NavLink>
-
         </div>
       </div>
 
